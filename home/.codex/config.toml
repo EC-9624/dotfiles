@@ -5,7 +5,7 @@ personality = "pragmatic"
 model_reasoning_summary = "detailed"
 hide_agent_reasoning = false
 show_raw_agent_reasoning = true
-service_tier = "default"
+service_tier = "priority"
 plan_mode_reasoning_effort = "xhigh"
 
 notify = ["/Users/eakudompong.chanoknan/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
@@ -36,7 +36,7 @@ approval_mode = "approve"
 [mcp_servers.node_repl]
 args = []
 command = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl"
-env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY"]
+env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY", "CODEX_APP_RUNTIME_CLI_PATH"]
 startup_timeout_sec = 120
 
 [mcp_servers.node_repl.env]
@@ -51,20 +51,21 @@ NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.1016.61520"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/eakudompong.chanoknan/.codex/plugins/cache/openai-bundled/browser/26.1016.61520/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
+BROWSER_USE_CODEX_APP_VERSION = "26.1120.50957"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/eakudompong.chanoknan/.codex/plugins/cache/openai-bundled/browser/26.1120.50957/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
 SKY_CUA_SERVICE_PATH = "/Users/eakudompong.chanoknan/.codex/computer-use/Codex Computer Use.app"
 CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
+NODE_REPL_LAZY_TRUSTED_WORKER = "0"
 
 [features]
 terminal_resize_reflow = true
 js_repl = false
-apps = false
+apps = true
 
 [desktop]
 appearanceTheme = "system"
 appearanceLightCodeThemeId = "gruvbox"
-appearanceDarkCodeThemeId = "gruvbox"
+appearanceDarkCodeThemeId = "rose-pine"
 useFontSmoothing = true
 usePointerCursors = false
 conversationDetailMode = "STEPS_COMMANDS"
@@ -76,10 +77,10 @@ appearanceDiffMarkerStyle = "color"
 defaultTerminalLocation = "bottom"
 git-branch-prefix = ""
 keepRemoteControlAwakeWhilePluggedIn = true
-followUpQueueMode = "queue"
 dock-icon-preference = "codex-system"
 browser-show-full-url = true
 reduced-motion-preference = "system"
+migratedFollowUpQueueToSteer = true
 
 [desktop.appearanceLightChromeTheme]
 accent = "#458588"
@@ -99,21 +100,21 @@ diffRemoved = "#cc241d"
 skill = "#b16286"
 
 [desktop.appearanceDarkChromeTheme]
-accent = "#458588"
+accent = "#ea9a97"
 accentSource = "custom"
 contrast = 80
-ink = "#ebdbb2"
+ink = "#e0def4"
 opaqueWindows = true
-surface = "#282828"
+surface = "#232136"
 
 [desktop.appearanceDarkChromeTheme.fonts]
 code = '"Jetbrains Mono"'
 ui = "Inter"
 
 [desktop.appearanceDarkChromeTheme.semanticColors]
-diffAdded = "#ebdbb2"
-diffRemoved = "#cc241d"
-skill = "#b16286"
+diffAdded = "#9ccfd8"
+diffRemoved = "#908caa"
+skill = "#c4a7e7"
 
 [projects."/Users/eakudompong.chanoknan/Code/personal/mcm"]
 trust_level = "trusted"
@@ -167,6 +168,9 @@ enabled = true
 enabled = true
 
 [plugins."template-creator@openai-primary-runtime"]
+enabled = true
+
+[plugins."codex-app-tools@openai-bundled"]
 enabled = true
 
 [apps.connector_openai_chatgpt_pets]

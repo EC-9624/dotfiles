@@ -4,6 +4,8 @@
     "openai": {
       "modelOverrides": {
         "gpt-6.1-sol": { "contextWindow": 500000 },
+        "gpt-6.1-terra": { "contextWindow": 500000 },
+        "gpt-6.2-astra": { "contextWindow": 500000 },
         "gpt-6.2-sol": { "contextWindow": 500000 }
       },
       "models": [
@@ -13,7 +15,7 @@
           "api": "openai-responses",
           "reasoning": true,
           "input": ["text", "image"],
-          "contextWindow": 272000,
+          "contextWindow": 500000,
           "maxTokens": 128000,
           "thinkingLevelMap": {
             "off": null,
@@ -71,7 +73,7 @@
           "api": "openai-responses",
           "reasoning": true,
           "input": ["text", "image"],
-          "contextWindow": 272000,
+          "contextWindow": 500000,
           "maxTokens": 128000,
           "thinkingLevelMap": {
             "off": null,
@@ -129,7 +131,7 @@
           "api": "openai-responses",
           "reasoning": true,
           "input": ["text", "image"],
-          "contextWindow": 1050000,
+          "contextWindow": 500000,
           "maxTokens": 128000,
           "thinkingLevelMap": {
             "off": null,

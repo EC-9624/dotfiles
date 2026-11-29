@@ -36,7 +36,8 @@
   },
   "prompt": {
     "paste": "compact",
-    "image_preview": true
+    "image_preview": true,
+    "editor": true
   },
   "debug": {
     "devtools": false
