@@ -209,14 +209,14 @@
       "updatedAt": "2026-12-03T16:18:35.741Z"
     },
     "modern-web-guidance": {
-      "commit": "2b4aa13a72dd47cd135b06ce5abfccd92e19b24f",
+      "commit": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
       "installedAt": "2026-06-23T05:26:05.377Z",
-      "skillFolderHash": "94cd548883b7cd735ee0d2bdd723c68a212a0933",
+      "skillFolderHash": "c26284739d4cb94083277681a82e6a8dd8436ed6",
       "skillPath": "skills/modern-web-guidance/SKILL.md",
       "source": "GoogleChrome/modern-web-guidance",
       "sourceType": "github",
       "sourceUrl": "https://github.com/GoogleChrome/modern-web-guidance.git",
-      "updatedAt": "2026-11-29T03:43:34.035Z"
+      "updatedAt": "2026-12-04T01:04:33.790Z"
     },
     "nextjs-on-cloudflare": {
       "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
