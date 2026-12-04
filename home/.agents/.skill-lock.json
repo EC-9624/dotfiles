@@ -1,105 +1,4 @@
 {
-  "version": 3,
-  "skills": {
-    "agent-browser": {
-      "source": "vercel-labs/agent-browser",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/agent-browser.git",
-      "skillPath": "skills/agent-browser/SKILL.md",
-      "skillFolderHash": "d75a393c9a371295c6d6be46c34938e76ef21184",
-      "installedAt": "2026-04-06T02:18:09.859Z",
-      "updatedAt": "2026-11-23T11:09:30.346Z",
-      "commit": "d2dfc782ccdd79d25a9b4f0acced9321789cecb8"
-    },
-    "defuddle": {
-      "source": "git@github.com:kepano/obsidian-skills.git",
-      "sourceType": "git",
-      "sourceUrl": "git@github.com:kepano/obsidian-skills.git",
-      "skillPath": "plugins/obsidian/skills/defuddle/SKILL.md",
-      "skillFolderHash": "d2a7c7818a403ebca2e9740c2eabed8ac31a9927a697791570843f0a4ca998bf",
-      "installedAt": "2026-06-07T14:11:27.058Z",
-      "updatedAt": "2026-11-29T03:43:32.731Z",
-      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d"
-    },
-    "json-canvas": {
-      "source": "git@github.com:kepano/obsidian-skills.git",
-      "sourceType": "git",
-      "sourceUrl": "git@github.com:kepano/obsidian-skills.git",
-      "skillPath": "plugins/obsidian/skills/json-canvas/SKILL.md",
-      "skillFolderHash": "5d0499ad8ce7f68bcd501bea93a80c3a0406722f182a5b50cd9d1ec3c34c4ea5",
-      "installedAt": "2026-06-07T14:11:27.059Z",
-      "updatedAt": "2026-11-23T11:09:30.416Z",
-      "commit": "b110b2f8e9eb1f287892f937050dfd40af862cbb"
-    },
-    "obsidian-bases": {
-      "source": "git@github.com:kepano/obsidian-skills.git",
-      "sourceType": "git",
-      "sourceUrl": "git@github.com:kepano/obsidian-skills.git",
-      "skillPath": "plugins/obsidian/skills/obsidian-bases/SKILL.md",
-      "skillFolderHash": "69a3105a2237f0d09a74ee197a64be3c3a07e401e4dcd7fd9ad499c574b58cf6",
-      "installedAt": "2026-06-07T14:11:27.060Z",
-      "updatedAt": "2026-11-23T11:09:30.462Z",
-      "commit": "b110b2f8e9eb1f287892f937050dfd40af862cbb"
-    },
-    "obsidian-cli": {
-      "source": "git@github.com:kepano/obsidian-skills.git",
-      "sourceType": "git",
-      "sourceUrl": "git@github.com:kepano/obsidian-skills.git",
-      "skillPath": "plugins/obsidian/skills/obsidian-cli/SKILL.md",
-      "skillFolderHash": "c50a6a32f35be2656fcae1b1ead19fd8ef228fcd89b852d4d8b9f9b93b975a1c",
-      "installedAt": "2026-06-07T14:11:27.060Z",
-      "updatedAt": "2026-11-23T11:09:30.491Z",
-      "commit": "b110b2f8e9eb1f287892f937050dfd40af862cbb"
-    },
-    "obsidian-markdown": {
-      "source": "git@github.com:kepano/obsidian-skills.git",
-      "sourceType": "git",
-      "sourceUrl": "git@github.com:kepano/obsidian-skills.git",
-      "skillPath": "plugins/obsidian/skills/obsidian-markdown/SKILL.md",
-      "skillFolderHash": "c5c46fd4ab6321d2ccc3f680ee5372efd1d070749e6ddb8e571e0b0c2ac1ae16",
-      "installedAt": "2026-06-07T14:11:27.060Z",
-      "updatedAt": "2026-11-23T11:09:30.536Z",
-      "commit": "b110b2f8e9eb1f287892f937050dfd40af862cbb"
-    },
-    "modern-web-guidance": {
-      "source": "GoogleChrome/modern-web-guidance",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/GoogleChrome/modern-web-guidance.git",
-      "skillPath": "skills/modern-web-guidance/SKILL.md",
-      "skillFolderHash": "94cd548883b7cd735ee0d2bdd723c68a212a0933",
-      "installedAt": "2026-06-23T05:26:05.377Z",
-      "updatedAt": "2026-11-29T03:43:34.035Z",
-      "commit": "2b4aa13a72dd47cd135b06ce5abfccd92e19b24f"
-    },
-    "gh-stack": {
-      "source": "github/gh-stack",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/github/gh-stack.git",
-      "skillPath": "skills/gh-stack/SKILL.md",
-      "skillFolderHash": "1f58c48379bc9fcab68e8a37cb41aad3ad937419",
-      "installedAt": "2026-08-05T07:10:00.649Z",
-      "updatedAt": "2026-10-28T00:55:13.239Z"
-    },
-    "install-anti-slop": {
-      "source": "dmmulroy/anti-slop",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/dmmulroy/anti-slop.git",
-      "skillPath": "skills/install-anti-slop/SKILL.md",
-      "skillFolderHash": "7fdaa6312dac0ec3a6929933dc45d516bb4a7b71",
-      "installedAt": "2026-09-23T05:39:23.498Z",
-      "updatedAt": "2026-11-23T11:09:31.888Z",
-      "commit": "63dbb09f73438e550a6991dc6d778f979ffbf183"
-    },
-    "show-me": {
-      "source": "humanlayer/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/humanlayer/skills.git",
-      "skillPath": "plugins/show-me/skills/show-me/SKILL.md",
-      "skillFolderHash": "362200ac2fb3c17b765049444e88de73767e6d08",
-      "installedAt": "2026-10-14T00:17:51.017Z",
-      "updatedAt": "2026-10-14T00:17:51.017Z"
-    }
-  },
   "dismissed": {
     "findSkillsPrompt": true
   },
@@ -109,6 +8,7 @@
     "codex",
     "cursor",
     "droid",
+    "fx",
     "gemini-cli",
     "github-copilot",
     "kilo",
@@ -117,5 +17,346 @@
     "pi",
     "warp",
     "zed"
-  ]
+  ],
+  "skills": {
+    "agent-browser": {
+      "commit": "d2dfc782ccdd79d25a9b4f0acced9321789cecb8",
+      "installedAt": "2026-04-06T02:18:09.859Z",
+      "skillFolderHash": "d75a393c9a371295c6d6be46c34938e76ef21184",
+      "skillPath": "skills/agent-browser/SKILL.md",
+      "source": "vercel-labs/agent-browser",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-browser.git",
+      "updatedAt": "2026-11-23T11:09:30.346Z"
+    },
+    "agents-sdk": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "installedAt": "2026-12-03T16:18:35.731Z",
+      "skillFolderHash": "c17a787898e9606bdb07ab6e69c650c2387e0fb4",
+      "skillPath": "skills/agents-sdk/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-12-03T16:18:35.731Z"
+    },
+    "artifacts": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "installedAt": "2026-12-03T16:18:35.733Z",
+      "skillFolderHash": "a5556e70a7784e0341378c1dc50eee99f2a55f8b",
+      "skillPath": "skills/artifacts/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-12-03T16:18:35.733Z"
+    },
+    "basin": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "installedAt": "2026-12-03T16:18:35.734Z",
+      "skillFolderHash": "a13cdd24fc442c6c522fc41a1f5ee8f9642fd7c0",
+      "skillPath": "skills/basin/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-12-03T16:18:35.734Z"
+    },
+    "cf-cli": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "installedAt": "2026-12-03T16:18:35.735Z",
+      "skillFolderHash": "8e399d7a336715d7fbf36b2554c9260591026407",
+      "skillPath": "skills/cf-cli/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-12-03T16:18:35.735Z"
+    },
+    "cloudflare": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "installedAt": "2026-12-03T16:18:35.736Z",
+      "skillFolderHash": "4b5c0f2626911f5f97bacfaec57832337941ad54",
+      "skillPath": "skills/cloudflare/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-12-03T16:18:35.736Z"
+    },
+    "cloudflare-app-bootstrap": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "installedAt": "2026-12-03T16:18:35.736Z",
+      "skillFolderHash": "d4aa8e9b65f11fb57fc553530be846bc283c018c",
+      "skillPath": "skills/cloudflare-app-bootstrap/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-12-03T16:18:35.736Z"
+    },
+    "cloudflare-email-service": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "installedAt": "2026-12-03T16:18:35.737Z",
+      "skillFolderHash": "1ac66e9f133725e72cd1bef2bc2b5e75e802fc91",
+      "skillPath": "skills/cloudflare-email-service/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-12-03T16:18:35.737Z"
+    },
+    "cloudflare-one": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "installedAt": "2026-12-03T16:18:35.737Z",
+      "skillFolderHash": "55ec81e0b6e4c26906b03c763270ee7367f2d612",
+      "skillPath": "skills/cloudflare-one/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-12-03T16:18:35.737Z"
+    },
+    "cloudflare-one-migrations": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "installedAt": "2026-12-03T16:18:35.738Z",
+      "skillFolderHash": "c273db61b4290755f6a4c31b01c63d8e0a991a86",
+      "skillPath": "skills/cloudflare-one-migrations/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-12-03T16:18:35.738Z"
+    },
+    "defuddle": {
+      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
+      "installedAt": "2026-06-07T14:11:27.058Z",
+      "skillFolderHash": "d2a7c7818a403ebca2e9740c2eabed8ac31a9927a697791570843f0a4ca998bf",
+      "skillPath": "plugins/obsidian/skills/defuddle/SKILL.md",
+      "source": "git@github.com:kepano/obsidian-skills.git",
+      "sourceType": "git",
+      "sourceUrl": "git@github.com:kepano/obsidian-skills.git",
+      "updatedAt": "2026-11-29T03:43:32.731Z"
+    },
+    "durable-objects": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "installedAt": "2026-12-03T16:18:35.739Z",
+      "skillFolderHash": "d6a4d7ccb05288d44da0cfc27ce13976bdf44df9",
+      "skillPath": "skills/durable-objects/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-12-03T16:18:35.739Z"
+    },
+    "flagship": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "installedAt": "2026-12-03T16:18:35.739Z",
+      "skillFolderHash": "ba24f1815e225dd90aeeb32e5f1eac8378d667df",
+      "skillPath": "skills/flagship/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-12-03T16:18:35.739Z"
+    },
+    "frameworks-on-cloudflare": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "installedAt": "2026-12-03T16:18:35.740Z",
+      "skillFolderHash": "1da6d86ef39cbdbb9be887c7bb178222262996f1",
+      "skillPath": "skills/frameworks-on-cloudflare/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-12-03T16:18:35.740Z"
+    },
+    "gateway-workers": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "installedAt": "2026-12-03T16:18:35.741Z",
+      "skillFolderHash": "6681de825f02298be8650c632bbe0ebe88648868",
+      "skillPath": "skills/gateway-workers/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-12-03T16:18:35.741Z"
+    },
+    "gh-stack": {
+      "installedAt": "2026-08-05T07:10:00.649Z",
+      "skillFolderHash": "1f58c48379bc9fcab68e8a37cb41aad3ad937419",
+      "skillPath": "skills/gh-stack/SKILL.md",
+      "source": "github/gh-stack",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/github/gh-stack.git",
+      "updatedAt": "2026-10-28T00:55:13.239Z"
+    },
+    "install-anti-slop": {
+      "commit": "63dbb09f73438e550a6991dc6d778f979ffbf183",
+      "installedAt": "2026-09-23T05:39:23.498Z",
+      "skillFolderHash": "7fdaa6312dac0ec3a6929933dc45d516bb4a7b71",
+      "skillPath": "skills/install-anti-slop/SKILL.md",
+      "source": "dmmulroy/anti-slop",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/dmmulroy/anti-slop.git",
+      "updatedAt": "2026-11-23T11:09:31.888Z"
+    },
+    "json-canvas": {
+      "commit": "b110b2f8e9eb1f287892f937050dfd40af862cbb",
+      "installedAt": "2026-06-07T14:11:27.059Z",
+      "skillFolderHash": "5d0499ad8ce7f68bcd501bea93a80c3a0406722f182a5b50cd9d1ec3c34c4ea5",
+      "skillPath": "plugins/obsidian/skills/json-canvas/SKILL.md",
+      "source": "git@github.com:kepano/obsidian-skills.git",
+      "sourceType": "git",
+      "sourceUrl": "git@github.com:kepano/obsidian-skills.git",
+      "updatedAt": "2026-11-23T11:09:30.416Z"
+    },
+    "k2": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "installedAt": "2026-12-03T16:18:35.741Z",
+      "skillFolderHash": "2b53e7f1213b9c722b6919db291ffe6e209262a3",
+      "skillPath": "skills/k2/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-12-03T16:18:35.741Z"
+    },
+    "modern-web-guidance": {
+      "commit": "2b4aa13a72dd47cd135b06ce5abfccd92e19b24f",
+      "installedAt": "2026-06-23T05:26:05.377Z",
+      "skillFolderHash": "94cd548883b7cd735ee0d2bdd723c68a212a0933",
+      "skillPath": "skills/modern-web-guidance/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/GoogleChrome/modern-web-guidance.git",
+      "updatedAt": "2026-11-29T03:43:34.035Z"
+    },
+    "nextjs-on-cloudflare": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "installedAt": "2026-12-03T16:18:35.742Z",
+      "skillFolderHash": "0b869493e493e9abf87ebaeffb6408293bbea8ae",
+      "skillPath": "skills/nextjs-on-cloudflare/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-12-03T16:18:35.742Z"
+    },
+    "obsidian-bases": {
+      "commit": "b110b2f8e9eb1f287892f937050dfd40af862cbb",
+      "installedAt": "2026-06-07T14:11:27.060Z",
+      "skillFolderHash": "69a3105a2237f0d09a74ee197a64be3c3a07e401e4dcd7fd9ad499c574b58cf6",
+      "skillPath": "plugins/obsidian/skills/obsidian-bases/SKILL.md",
+      "source": "git@github.com:kepano/obsidian-skills.git",
+      "sourceType": "git",
+      "sourceUrl": "git@github.com:kepano/obsidian-skills.git",
+      "updatedAt": "2026-11-23T11:09:30.462Z"
+    },
+    "obsidian-cli": {
+      "commit": "b110b2f8e9eb1f287892f937050dfd40af862cbb",
+      "installedAt": "2026-06-07T14:11:27.060Z",
+      "skillFolderHash": "c50a6a32f35be2656fcae1b1ead19fd8ef228fcd89b852d4d8b9f9b93b975a1c",
+      "skillPath": "plugins/obsidian/skills/obsidian-cli/SKILL.md",
+      "source": "git@github.com:kepano/obsidian-skills.git",
+      "sourceType": "git",
+      "sourceUrl": "git@github.com:kepano/obsidian-skills.git",
+      "updatedAt": "2026-11-23T11:09:30.491Z"
+    },
+    "obsidian-markdown": {
+      "commit": "b110b2f8e9eb1f287892f937050dfd40af862cbb",
+      "installedAt": "2026-06-07T14:11:27.060Z",
+      "skillFolderHash": "c5c46fd4ab6321d2ccc3f680ee5372efd1d070749e6ddb8e571e0b0c2ac1ae16",
+      "skillPath": "plugins/obsidian/skills/obsidian-markdown/SKILL.md",
+      "source": "git@github.com:kepano/obsidian-skills.git",
+      "sourceType": "git",
+      "sourceUrl": "git@github.com:kepano/obsidian-skills.git",
+      "updatedAt": "2026-11-23T11:09:30.536Z"
+    },
+    "sandbox-migrate-to-next": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "installedAt": "2026-12-03T16:18:35.743Z",
+      "skillFolderHash": "8e7817b0fb40dbfadcfabd5580d2fafd72cddf74",
+      "skillPath": "skills/sandbox-migrate-to-next/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-12-03T16:18:35.743Z"
+    },
+    "sandbox-next": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "installedAt": "2026-12-03T16:18:35.743Z",
+      "skillFolderHash": "9ec0d4a11e188ca3f296d8b7e2944ac5b1bb153f",
+      "skillPath": "skills/sandbox-next/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-12-03T16:18:35.743Z"
+    },
+    "sandbox-stable": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "installedAt": "2026-12-03T16:18:35.744Z",
+      "skillFolderHash": "e29af782c357094dcdd063792b7ed7ae354620a6",
+      "skillPath": "skills/sandbox-stable/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-12-03T16:18:35.744Z"
+    },
+    "show-me": {
+      "installedAt": "2026-10-14T00:17:51.017Z",
+      "skillFolderHash": "362200ac2fb3c17b765049444e88de73767e6d08",
+      "skillPath": "plugins/show-me/skills/show-me/SKILL.md",
+      "source": "humanlayer/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/humanlayer/skills.git",
+      "updatedAt": "2026-10-14T00:17:51.017Z"
+    },
+    "turnstile-spin": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "installedAt": "2026-12-03T16:18:35.745Z",
+      "skillFolderHash": "9f5565017c4cecc4067c0dd60567655e87a30ca6",
+      "skillPath": "skills/turnstile-spin/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-12-03T16:18:35.745Z"
+    },
+    "web-perf": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "installedAt": "2026-12-03T16:18:35.745Z",
+      "skillFolderHash": "f50f5e7f34021937059dbda12e8f990006ab0fd1",
+      "skillPath": "skills/web-perf/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-12-03T16:18:35.745Z"
+    },
+    "workers-best-practices": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "installedAt": "2026-12-03T16:18:35.746Z",
+      "skillFolderHash": "82b367b39fd2b7fe77bd2859bd09b3cff80907c9",
+      "skillPath": "skills/workers-best-practices/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-12-03T16:18:35.746Z"
+    },
+    "workers-development": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "installedAt": "2026-12-03T16:18:35.747Z",
+      "skillFolderHash": "67f8d95d40b832dc8c6f30ccc2d5de94b2b84936",
+      "skillPath": "skills/workers-development/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-12-03T16:18:35.747Z"
+    },
+    "workers-profiling": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "installedAt": "2026-12-03T16:18:35.747Z",
+      "skillFolderHash": "346f96080018b14eb96cf5904ac414210ced23b9",
+      "skillPath": "skills/workers-profiling/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-12-03T16:18:35.747Z"
+    },
+    "wrangler": {
+      "commit": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "installedAt": "2026-12-03T16:18:35.748Z",
+      "skillFolderHash": "a008bb54eab6653272b18ee0f74ba656bb19ac8d",
+      "skillPath": "skills/wrangler/SKILL.md",
+      "source": "cloudflare/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cloudflare/skills.git",
+      "updatedAt": "2026-12-03T16:18:35.748Z"
+    }
+  },
+  "version": 3
 }

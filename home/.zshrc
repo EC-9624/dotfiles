@@ -104,3 +104,7 @@ function y() {
 
 # machine-specific overrides and secrets
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/eakudompong.chanoknan/.local/bin:$PATH"

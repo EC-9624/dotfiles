@@ -72,6 +72,7 @@ return {
 	},
 	marksman = {},
 	ols = {},
+	rust_analyzer = {},
 	svelte = {},
 	terraformls = {},
 	yamlls = {},
