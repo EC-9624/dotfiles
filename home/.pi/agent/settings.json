@@ -37,7 +37,7 @@
       }
     }
   },
-  "lastChangelogVersion": "1.6.1",
+  "lastChangelogVersion": "1.8.0",
   "deviceId": "2418c790-e0cc-4614-8e32-2a4517d819e2",
   "enabledModels": [
     "openai/gpt-6.2-sol",

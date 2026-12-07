@@ -1,0 +1,20 @@
+{
+  "altScreenMode": "always",
+  "artifactReviewPolicy": "agent-decides",
+  "model": "Gemini 4 Neon (High)",
+  "orchestrator": {
+    "planner": "Gemini 4 Carbon (High)"
+  },
+  "statusLine": {
+    "type": "",
+    "command": "",
+    "enabled": true
+  },
+  "toolPermission": "always-proceed",
+  "trustedWorkspaces": [
+    "/Users/eakudompong.chanoknan/Code/personal",
+    "/Users/eakudompong.chanoknan/Code/dotfiles",
+    "/Users/eakudompong.chanoknan/Code/prtimes-dev-docker/prtimes-frontend/src"
+  ],
+  "verbosity": "high"
+}

@@ -17,7 +17,7 @@ git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 
 Skip the TPM clone if already installed. In tmux, press `Ctrl+Space`, then `Shift+I` to install plugins.
 
-`./dot init` installs the Homebrew bundle, Bun, OpenCode, and Oh My Zsh, then links `home/` into `$HOME`. Install Codex, Claude Code, [Pi](https://pi.dev/), and Rex separately. Back up and reconcile existing config files if Stow reports conflicts.
+`./dot init` installs the Homebrew bundle, Bun, OpenCode, and Oh My Zsh, then links `home/` into `$HOME`. Install Codex, Claude Code, [Pi](https://pi.dev/), Antigravity, and Rex separately. Back up and reconcile existing config files if Stow reports conflicts.
 
 ## Commands
 
@@ -43,9 +43,10 @@ Edit files under `home/`; Stow links them to the matching paths in `$HOME`.
 | Codex | `.codex/config.toml` |
 | Claude Code (`cc`) | `.claude/settings.json` |
 | Pi | `.pi/agent/settings.json`, `models.json`, `mcp.json` |
+| Antigravity (`agy`) | `.gemini/antigravity-cli/settings.json`, `.gemini/config/config.json`, `.gemini/config/mcp_config.json` |
 
 `scripts/` holds the Yazi theme generator; `tests/` holds the Rex and theme tests.
 
 `packages/bundle` lists Homebrew dependencies. Agents share skills from `home/.agents/skills/`.
 
-Keep credentials, session history, and caches outside Git. Codex and Pi can update managed settings at runtime; review diffs before committing.
+Keep credentials, session history, and caches outside Git. Codex, Pi, and Antigravity can update managed settings at runtime; review diffs before committing.

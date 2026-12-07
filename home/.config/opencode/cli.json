@@ -20,7 +20,7 @@
     "permissions": "autoaccept",
     "sidebar": "hide",
     "scrollbar": false,
-    "markdown": "source",
+    "markdown": "rendered",
     "grouping": "none",
     "image_preview": true,
     "new_location": "launch",

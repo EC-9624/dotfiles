@@ -82,7 +82,7 @@ install_opencode() {
 restow() {
   need_cmd stow
   # Keep runtime-writing tools from populating the stowed source directories.
-  mkdir -p "${HOME}/.codex" "${HOME}/.claude" "${HOME}/.pi/agent" "${HOME}/.local/bin" "${HOME}/.config/codemode-mcp-gateway"
+  mkdir -p "${HOME}/.codex" "${HOME}/.claude" "${HOME}/.pi/agent" "${HOME}/.gemini/antigravity-cli" "${HOME}/.gemini/config" "${HOME}/.local/bin" "${HOME}/.config/codemode-mcp-gateway"
   stow -R -d "${DOTFILES_DIR}" -t "${HOME}" home
 }
 
@@ -158,7 +158,7 @@ ensure_theme() {
 
 doctor() {
   local missing=0
-  local commands=(bat brew bun cc claude codex curl delta eza fd fnm fzf git jq lazygit nvim opencode pi prettier prettierd rg starship stow stylua tar tmux tree-sitter unzip yazi yq zig zoxide zsh)
+  local commands=(agy bat brew bun cc claude codex curl delta eza fd fnm fzf git jq lazygit nvim opencode pi prettier prettierd rg starship stow stylua tar tmux tree-sitter unzip yazi yq zig zoxide zsh)
   local paths=(
     "${HOME}/.bun/_bun"
     "${HOME}/.agents/skills"
@@ -169,6 +169,9 @@ doctor() {
     "${HOME}/.pi/agent/settings.json"
     "${HOME}/.pi/agent/models.json"
     "${HOME}/.pi/agent/mcp.json"
+    "${HOME}/.gemini/antigravity-cli/settings.json"
+    "${HOME}/.gemini/config/config.json"
+    "${HOME}/.gemini/config/mcp_config.json"
     "${HOME}/.config/codemode-mcp-gateway/config.json"
     "${HOME}/.local/bin/gw"
     "${HOME}/.oh-my-zsh/oh-my-zsh.sh"

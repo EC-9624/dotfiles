@@ -22,49 +22,49 @@
     "openai": {
       "models": {
         "gpt-6.1-sol": {
-          "limit": { "context": 500000 },
+          "limit": {"context": 500000},
           "settings": {
             "reasoningSummary": "auto",
             "include": ["reasoning.encrypted_content"]
           }
         },
         "gpt-6.1-sol-fast": {
-          "limit": { "context": 500000 },
+          "limit": {"context": 500000},
           "settings": {
             "reasoningSummary": "auto",
             "include": ["reasoning.encrypted_content"]
           }
         },
         "gpt-6.1-sol-flex": {
-          "limit": { "context": 500000 },
+          "limit": {"context": 500000},
           "settings": {
             "reasoningSummary": "auto",
             "include": ["reasoning.encrypted_content"]
           }
         },
         "gpt-6.1-sol-ultrafast": {
-          "limit": { "context": 500000 },
+          "limit": {"context": 500000},
           "settings": {
             "reasoningSummary": "auto",
             "include": ["reasoning.encrypted_content"]
           }
         },
         "gpt-6.1-terra": {
-          "limit": { "context": 500000 },
+          "limit": {"context": 500000},
           "settings": {
             "reasoningSummary": "auto",
             "include": ["reasoning.encrypted_content"]
           }
         },
         "gpt-6.1-terra-fast": {
-          "limit": { "context": 500000 },
+          "limit": {"context": 500000},
           "settings": {
             "reasoningSummary": "auto",
             "include": ["reasoning.encrypted_content"]
           }
         },
         "gpt-6.1-terra-flex": {
-          "limit": { "context": 500000 },
+          "limit": {"context": 500000},
           "settings": {
             "reasoningSummary": "auto",
             "include": ["reasoning.encrypted_content"]
@@ -107,42 +107,42 @@
           }
         },
         "gpt-6.2-sol": {
-          "limit": { "context": 500000 },
+          "limit": {"context": 500000},
           "settings": {
             "reasoningSummary": "auto",
             "include": ["reasoning.encrypted_content"]
           }
         },
         "gpt-6.2-sol-fast": {
-          "limit": { "context": 500000 },
+          "limit": {"context": 500000},
           "settings": {
             "reasoningSummary": "auto",
             "include": ["reasoning.encrypted_content"]
           }
         },
         "gpt-6.2-sol-ultrafast": {
-          "limit": { "context": 500000 },
+          "limit": {"context": 500000},
           "settings": {
             "reasoningSummary": "auto",
             "include": ["reasoning.encrypted_content"]
           }
         },
         "gpt-6.2-astra": {
-          "limit": { "context": 272000 },
+          "limit": {"context": 272000},
           "settings": {
             "reasoningSummary": "auto",
             "include": ["reasoning.encrypted_content"]
           }
         },
         "gpt-6.2-astra-fast": {
-          "limit": { "context": 272000 },
+          "limit": {"context": 272000},
           "settings": {
             "reasoningSummary": "auto",
             "include": ["reasoning.encrypted_content"]
           }
         },
         "gpt-6.2-astra-ultrafast": {
-          "limit": { "context": 272000 },
+          "limit": {"context": 272000},
           "settings": {
             "reasoningSummary": "auto",
             "include": ["reasoning.encrypted_content"]
@@ -159,32 +159,6 @@
   },
   "mcp": {
     "servers": {
-      "figma": {
-        "type": "remote",
-        "url": "https://mcp.figma.com/mcp"
-      },
-      // "codemode-mcp-gateway": {
-      //   "type": "remote",
-      //   "url": "http://127.0.0.1:4791/mcp",
-      //   "oauth": false,
-      //   "headers": {
-      //     // The bearer lives in the gateway's private 0600 token file, never in this tracked config.
-      //     "Authorization": "Bearer {file:~/.local/state/codemode-mcp-gateway/token}"
-      //   },
-      //   "codemode": false
-      // },
-      "notion": {
-        "type": "remote",
-        "url": "https://mcp.notion.com/mcp"
-      },
-      "newrelic": {
-        "type": "remote",
-        "url": "https://mcp.newrelic.com/mcp/"
-      },
-      "atlassian": {
-        "type": "remote",
-        "url": "https://mcp.atlassian.com/v2/mcp"
-      },
       "cloudflare": {
         "type": "remote",
         "url": "https://mcp.cloudflare.com/mcp"
