@@ -13,7 +13,6 @@ bind("-", "pane.split", { direction = "down" })
 for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
 	bind(key, "pane.focus", { direction = direction })
 	bind("shift+" .. key, "pane.resize", { direction = direction, amount = 5 })
-	rex.bind("ctrl+" .. key, "navigate_" .. direction)
 end
 
 bind("m", "pane.zoom")
@@ -40,6 +39,3 @@ bind("r", "client.config.reload")
 
 -- Press the prefix twice to send Ctrl+Space through to the terminal.
 bind("ctrl+space", "pane.send_key", { key = "ctrl+space" })
-
--- Ctrl+L navigates now; prefix, Ctrl+L still clears the shell screen.
-bind("ctrl+l", "pane.send_key", { key = "ctrl+l" })

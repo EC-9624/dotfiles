@@ -19,13 +19,13 @@ rex = {
 }
 
 assert(loadfile("home/.config/rex/init.lua"))()
-assert(action_count == 10, "expected navigation, popup, and floating actions")
-assert(binding_count == 38, "expected all shortcuts")
-for _, name in ipairs({ "navigation", "popups", "floating", "keys" }) do
+assert(action_count == 6, "expected popup and floating actions")
+assert(binding_count == 33, "expected all shortcuts")
+for _, name in ipairs({ "popups", "floating", "keys" }) do
 	assert(package.loaded[name] == true, name .. " should initialize itself without returning a factory")
 end
 assert(loadfile("home/.config/rex/init.lua"))() -- require must not register anything twice.
-assert(action_count == 10 and binding_count == 38)
+assert(action_count == 6 and binding_count == 33)
 assert(bindings["ctrl+space>f"].action == "toggle_centered_float")
 assert(bindings["ctrl+space>t"].action == "popup_shell")
 assert(bindings["ctrl+space>shift+t"].action == "popup_theme")
@@ -33,7 +33,7 @@ assert(actions.popup_theme.title == "Switch shared theme")
 assert(bindings["ctrl+space>g"].action == "popup_lazygit")
 assert(bindings["ctrl+space>y"].action == "popup_yazi")
 for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
-	assert(bindings["ctrl+" .. key].action == "navigate_" .. direction)
+	assert(bindings["ctrl+" .. key] == nil, "ctrl+" .. key .. " should stay unbound for terminal apps")
 	assert(bindings["ctrl+space>" .. key].args.direction == direction)
 	assert(bindings["ctrl+space>shift+" .. key].args.amount == 5)
 end
@@ -44,4 +44,4 @@ for _, binding in pairs(bindings) do
 	assert(binding.action:find(".", 1, true) or actions[binding.action], "unregistered action: " .. binding.action)
 end
 
-print("Passed Rex config wiring test: self-initializing modules, 10 actions, 38 shortcuts")
+print("Passed Rex config wiring test: self-initializing modules, 6 actions, 33 shortcuts")
