@@ -1,4 +1,3 @@
-local npm_root = vim.trim(vim.fn.system({ "npm", "root", "-g" }))
 local typescript = require("0xec.util.typescript")
 
 local ts_inlay_hints = {
@@ -43,6 +42,7 @@ end
 return {
 	bashls = {},
 	cssls = {},
+	cssmodules_ls = {},
 	gopls = {
 		settings = {
 			gopls = {
@@ -108,16 +108,8 @@ return {
 			"javascriptreact",
 			"typescript",
 			"typescriptreact",
-			"css",
 		},
 		init_options = {
-			plugins = {
-				{
-					name = "@css-modules-kit/ts-plugin",
-					location = npm_root,
-					languages = { "css" },
-				},
-			},
 			preferences = {
 				includeCompletionsForModuleExports = true,
 				quotePreference = "auto",
