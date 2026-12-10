@@ -152,6 +152,7 @@ ensure_theme() {
     else
       install_opencode_themes "${HOME}/.config/themes" "${opencode_dir}/themes"
       apply_pi_theme "${HOME}/.config/themes/${preset}"
+      apply_statusline_theme "${HOME}/.config/themes/${preset}"
     fi
   fi
 }
@@ -170,6 +171,8 @@ doctor() {
     "${HOME}/.pi/agent/models.json"
     "${HOME}/.pi/agent/mcp.json"
     "${HOME}/.gemini/antigravity-cli/settings.json"
+    "${HOME}/.gemini/antigravity-cli/statusline.sh"
+    "${HOME}/.gemini/antigravity-cli/title.sh"
     "${HOME}/.gemini/config/config.json"
     "${HOME}/.gemini/config/mcp_config.json"
     "${HOME}/.config/codemode-mcp-gateway/config.json"

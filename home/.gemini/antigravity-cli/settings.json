@@ -1,20 +1,35 @@
 {
+  "$schema": "https://antigravity.google/schemas/v1/settings.json",
   "altScreenMode": "always",
   "artifactReviewPolicy": "agent-decides",
   "model": "Gemini 4 Neon (High)",
   "orchestrator": {
-    "planner": "Gemini 4 Carbon (High)"
+    "planner": "Gemini 4 Neon (High)",
+    "executor": "Gemini 4 Neon (Medium)"
   },
+  "showFeedbackSurvey": false,
+  "showTips": false,
   "statusLine": {
-    "type": "",
-    "command": "",
+    "type": "command",
+    "command": "zsh ~/.gemini/antigravity-cli/statusline.sh",
+    "enabled": true
+  },
+  "title": {
+    "type": "command",
+    "command": "zsh ~/.gemini/antigravity-cli/title.sh",
     "enabled": true
   },
   "toolPermission": "always-proceed",
   "trustedWorkspaces": [
     "/Users/eakudompong.chanoknan/Code/personal",
     "/Users/eakudompong.chanoknan/Code/dotfiles",
-    "/Users/eakudompong.chanoknan/Code/prtimes-dev-docker/prtimes-frontend/src"
+    "/Users/eakudompong.chanoknan/Code/prtimes-dev-docker/prtimes-frontend/src",
+    "/Users/eakudompong.chanoknan/Code/patrol",
+    "/Users/eakudompong.chanoknan/Code/prtimes-dev-docker/web/prtimes-source",
+    "/Users/eakudompong.chanoknan/Code/personal/typespace",
+    "/Users/eakudompong.chanoknan/Code/personal/prosemirror-odin",
+    "/Users/eakudompong.chanoknan/Code/personal/prosemirror-rs"
   ],
+  "useTerminalCursor": true,
   "verbosity": "high"
 }

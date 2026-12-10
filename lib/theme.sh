@@ -15,6 +15,19 @@ apply_pi_theme() (
   fi
 )
 
+apply_statusline_theme() (
+  local dir="$1"
+  local config_dir="${XDG_CONFIG_HOME:-${HOME}/.config}"
+  local target="$config_dir/statusline-theme.sh" tmp
+  mkdir -p "$config_dir" || return 1
+  tmp="$(mktemp "$config_dir/.statusline-theme.XXXXXX")" || return 1
+  trap 'rm -f -- "$tmp"' EXIT
+  jq -er -f "$(dirname "${BASH_SOURCE[0]}")/statusline-theme.jq" "$dir/opencode.json" > "$tmp" || return 1
+  if ! cmp -s "$tmp" "$target"; then
+    /bin/mv -f "$tmp" "$target"
+  fi
+)
+
 rex_theme_names() {
   defaults export com.superlogical.rex - 2>/dev/null \
     | plutil -extract 'Workspace\.customThemes' raw -o - - 2>/dev/null \
@@ -123,6 +136,7 @@ stage_lazygit_selection() {
 activate_live_theme() {
   local dir="$1" cli="$2" stage="$3" rex_pid=""
   apply_pi_theme "$dir" || return 1
+  apply_statusline_theme "$dir" || return 1
   if [[ -s "$dir/rex.theme" && -s "$stage/clients" ]]; then
     apply_rex_theme "$(<"$dir/rex.theme")" "$(<"$stage/clients")" &
     rex_pid=$!
