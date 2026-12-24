@@ -132,5 +132,10 @@ return {
 		workspace_required = false,
 	},
 	astro = {},
+	blood = {
+		cmd = { "blood", "lsp" },
+		filetypes = { "blood" },
+		root_markers = { "workspace.blood", "package.blood", ".git" },
+	},
 	zls = {},
 }

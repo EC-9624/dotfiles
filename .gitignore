@@ -36,6 +36,11 @@ home/.local/state/codemode-mcp-gateway/
 # Local tmux plugins managed by TPM
 home/.config/tmux/plugins/
 
+# Zed Blood dev extension build artifacts
+home/.config/zed/extensions/blood/target/
+home/.config/zed/extensions/blood/grammars/
+home/.config/zed/extensions/blood/extension.wasm
+
 # Local-only overrides (never commit)
 home/.gitconfig.local
 home/.zshrc.local

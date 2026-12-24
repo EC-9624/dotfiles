@@ -1,6 +1,6 @@
--- Native TypeScript servers use project dependencies, never Mason's compiler.
+-- Native TypeScript servers and toolchain-bundled LSPs are not managed by Mason.
 local mason_servers = vim.tbl_filter(function(server)
-	return server ~= "effect_tsgo" and server ~= "tsc"
+	return server ~= "effect_tsgo" and server ~= "tsc" and server ~= "blood"
 end, vim.tbl_keys(require("0xec.lsp.servers")))
 table.sort(mason_servers)
 

@@ -76,8 +76,8 @@ return {
 				vim.lsp.config(server, merged)
 			end
 
-			-- Workspace-local servers are enabled here; root_dir selects one per buffer.
-			vim.lsp.enable({ "effect_tsgo", "tsc" })
+			-- Workspace-local and toolchain-bundled servers are enabled here.
+			vim.lsp.enable({ "effect_tsgo", "tsc", "blood" })
 		end,
 	},
 }

@@ -8,6 +8,7 @@ export BUN_INSTALL="$HOME/.bun"
 
 typeset -U path PATH
 path=(
+  "$HOME/.blood/bin"
   "$HOME/.opencode/bin"
   "$HOME/.local/bin"
   "$BUN_INSTALL/bin"

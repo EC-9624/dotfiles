@@ -1,6 +1,7 @@
 local parser_languages = {
 	"bash",
 	"astro",
+	"blood",
 	"css",
 	"dockerfile",
 	"go",
@@ -25,6 +26,7 @@ local parser_languages = {
 
 local highlight_filetypes = {
 	"astro",
+	"blood",
 	"css",
 	"dockerfile",
 	"go",
@@ -111,12 +113,22 @@ local function install_missing_parsers()
 	end
 end
 
+local function register_custom_parsers()
+	require("nvim-treesitter.parsers").blood = {
+		install_info = {
+			url = "https://github.com/anomalyco/tree-sitter-blood",
+			queries = "queries",
+		},
+	}
+end
+
 return {
 	{
 		"nvim-treesitter/nvim-treesitter",
 		branch = "main",
 		lazy = false,
 		build = function()
+			register_custom_parsers()
 			local treesitter = require("nvim-treesitter")
 
 			treesitter.install(parser_languages):wait(300000)
@@ -124,6 +136,12 @@ return {
 		end,
 		config = function()
 			local group = vim.api.nvim_create_augroup("0xec-treesitter-highlight", { clear = true })
+			vim.api.nvim_create_autocmd("User", {
+				group = group,
+				pattern = "TSUpdate",
+				callback = register_custom_parsers,
+			})
+			register_custom_parsers()
 			vim.api.nvim_create_autocmd("FileType", {
 				group = group,
 				pattern = highlight_filetypes,
