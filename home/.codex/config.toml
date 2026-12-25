@@ -1,5 +1,5 @@
 # Stow-managed Codex config. Keep credentials out of this file.
-model = "gpt-6.2-sol"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "high"
 personality = "pragmatic"
 model_reasoning_summary = "detailed"
@@ -42,11 +42,14 @@ NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.1123.101703"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/eakudompong.chanoknan/.codex/plugins/cache/openai-bundled/browser/26.1123.101703/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
+BROWSER_USE_CODEX_APP_VERSION = "26.1215.41732"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/eakudompong.chanoknan/.codex/plugins/cache/openai-bundled/browser/26.1215.41732/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
 SKY_CUA_SERVICE_PATH = "/Users/eakudompong.chanoknan/.codex/computer-use/Codex Computer Use.app"
 CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
 NODE_REPL_LAZY_TRUSTED_WORKER = "0"
+SKY_ENABLE_AUDIO = "1"
+NODE_REPL_ENABLE_AUDIO = "1"
+SKY_AUDIO_MODEL_ALLOWLIST = '["gpt-6.3-astra"]'
 
 [features]
 terminal_resize_reflow = true
@@ -162,6 +165,9 @@ enabled = true
 enabled = true
 
 [plugins."codex-app-tools@openai-bundled"]
+enabled = true
+
+[plugins."plan@openai-bundled"]
 enabled = true
 
 [apps.connector_openai_chatgpt_pets]

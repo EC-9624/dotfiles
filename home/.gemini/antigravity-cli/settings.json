@@ -2,10 +2,10 @@
   "$schema": "https://antigravity.google/schemas/v1/settings.json",
   "altScreenMode": "always",
   "artifactReviewPolicy": "agent-decides",
-  "model": "Gemini 4 Neon (High)",
+  "model": "Orchestrator (Neon)",
   "orchestrator": {
     "planner": "Gemini 4 Neon (High)",
-    "executor": "Gemini 4 Neon (Medium)"
+    "executor": "Gemini 4 Neon (High)"
   },
   "showFeedbackSurvey": false,
   "showTips": false,
