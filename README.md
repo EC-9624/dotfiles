@@ -45,6 +45,10 @@ Edit files under `home/`; Stow links them to the matching paths in `$HOME`.
 | Pi | `.pi/agent/settings.json`, `models.json`, `mcp.json` |
 | Antigravity (`agy`) | `.gemini/antigravity-cli/settings.json`, `.gemini/config/config.json`, `.gemini/config/mcp_config.json` |
 
+### Status line
+
+The Claude Code status line follows the active OpenCode theme.
+
 `scripts/` holds the Yazi theme generator; `tests/` holds the Rex and theme tests.
 
 `packages/bundle` lists Homebrew dependencies. Agents share skills from `home/.agents/skills/`.

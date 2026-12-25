@@ -171,7 +171,6 @@ doctor() {
     "${HOME}/.pi/agent/models.json"
     "${HOME}/.pi/agent/mcp.json"
     "${HOME}/.gemini/antigravity-cli/settings.json"
-    "${HOME}/.gemini/antigravity-cli/statusline.sh"
     "${HOME}/.gemini/antigravity-cli/title.sh"
     "${HOME}/.gemini/config/config.json"
     "${HOME}/.gemini/config/mcp_config.json"

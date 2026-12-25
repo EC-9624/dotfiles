@@ -1,7 +1,6 @@
-"""Exercise shared statusline theming and Antigravity/Claude scripts."""
+"""Exercise shared statusline theming and the Antigravity title/Claude statusline."""
 import json
 import os
-import re
 import subprocess
 import tempfile
 import unittest
@@ -9,14 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 HELPER = ROOT / "home/.config/rex/apply-picker-theme.sh"
-AGY_STATUSLINE = ROOT / "home/.gemini/antigravity-cli/statusline.sh"
 AGY_TITLE = ROOT / "home/.gemini/antigravity-cli/title.sh"
 CLAUDE_STATUSLINE = ROOT / "home/.claude/statusline-command.sh"
-ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
-
-
-def strip_ansi(text):
-    return ANSI_RE.sub("", text)
 
 
 class StatuslineThemeTest(unittest.TestCase):
@@ -61,51 +54,6 @@ class StatuslineThemeTest(unittest.TestCase):
                 self.assertIn("THEME_HEADING=$'\\033[38;2;", content)
                 seen[name] = content
         self.assertEqual(len(set(seen.values())), 5)
-
-    def test_agy_statusline_wide_and_narrow_layouts(self):
-        self.preview("tokyo-night")
-        payload = {
-            "cwd": str(ROOT),
-            "model": {"display_name": "Gemini 4 Neon (High)", "effort": "high"},
-            "context_window": {"used_percentage": 42.4, "remaining_percentage": 57.6},
-            "agent_state": "working",
-            "cycle_mode": "auto",
-            "sandbox": {"enabled": True},
-            "subagents": [{"name": "a", "role": "research", "status": "running"}],
-            "task_count": 2,
-            "artifact_count": 1,
-            "terminal_width": 140,
-        }
-        wide = subprocess.run(
-            ["zsh", str(AGY_STATUSLINE)],
-            input=json.dumps(payload),
-            text=True,
-            capture_output=True,
-            env=self.env,
-            check=True,
-        )
-        lines = wide.stdout.rstrip("\n").splitlines()
-        self.assertEqual(len(lines), 1)
-        plain = strip_ansi(lines[0])
-        self.assertIn("✦", plain)
-        self.assertIn("Gemini 4 Neon (High)", plain)
-        self.assertNotIn("(High) (high)", plain)
-        self.assertIn("42%", plain)
-        self.assertIn("auto", plain)
-        self.assertIn("◈1", plain)
-        self.assertIn("⚙2", plain)
-        self.assertEqual(len(plain), 140)
-
-        payload["terminal_width"] = 55
-        narrow = subprocess.run(
-            ["zsh", str(AGY_STATUSLINE)],
-            input=json.dumps(payload),
-            text=True,
-            capture_output=True,
-            env=self.env,
-            check=True,
-        )
-        self.assertEqual(len(narrow.stdout.rstrip("\n").splitlines()), 2)
 
     def test_agy_title_outputs_single_plain_line(self):
         payload = {

@@ -9,11 +9,6 @@
   },
   "showFeedbackSurvey": false,
   "showTips": false,
-  "statusLine": {
-    "type": "command",
-    "command": "zsh ~/.gemini/antigravity-cli/statusline.sh",
-    "enabled": true
-  },
   "title": {
     "type": "command",
     "command": "zsh ~/.gemini/antigravity-cli/title.sh",
