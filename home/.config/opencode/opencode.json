@@ -16,6 +16,11 @@
       "action": "edit",
       "resource": "~/Code/agent-vault/*",
       "effect": "allow"
+    },
+    {
+      "action": "skill",
+      "resource": "cloudflare:*",
+      "effect": "deny"
     }
   ],
   "providers": {
