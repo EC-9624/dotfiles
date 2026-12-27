@@ -17,7 +17,7 @@ git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 
 Skip the TPM clone if already installed. In tmux, press `Ctrl+Space`, then `Shift+I` to install plugins.
 
-`./dot init` installs the [Brewfile](Brewfile), Bun, OpenCode, and Oh My Zsh, then runs Stow. Install Codex, Claude Code, [Pi](https://pi.dev/), Antigravity, and Rex separately. Back up and reconcile existing config files if Stow reports conflicts.
+`./dot init` installs the [Brewfile](Brewfile), Bun, locked dependencies under `mcp/`, OpenCode and Oh My Zsh, then runs Stow. Install Codex, Claude Code, [Pi](https://pi.dev/), Antigravity and Rex separately. Back up and reconcile existing config files if Stow reports conflicts.
 
 ## Commands
 
@@ -58,7 +58,7 @@ Sync replaces the server maps in `opencode.json`, `.pi/mcp.json` and `.agents/mc
 
 On a new machine:
 
-1. Install Node.js 22.12+ and run `bun install --cwd mcp --frozen-lockfile --ignore-scripts`. AGY uses the pinned `mcp-remote` bridge for New Relic and Devin so their headers stay out of project files.
+1. `./dot init` installs Node.js and the pinned `mcp-remote` bridge. AGY uses them for New Relic and Devin so their headers stay out of project files. To refresh just the bridge with Node.js 22.12+ installed, run `bun install --cwd mcp --frozen-lockfile --ignore-scripts`.
 2. Store each complete header value on one line in `~/.local/state/dotfiles/mcp/secrets/` (directory mode `700`, files `600`). The filenames are `NEW_RELIC_API_KEY`, `DEVIN_AUTHORIZATION` (including `Bearer `), and `DEVIN_ORG_ID`. To rotate a credential, replace its file and reconnect the server.
 3. Ensure each checkout ignores `/opencode.json`, `/.pi/mcp.json` and `/.agents/mcp_config.json`, using `.git/info/exclude` for local rules. Sync requires regular JSON files or missing targets.
 4. Preview, sync, and trust the workspaces in Pi and AGY where appropriate. Use `/mcp` inside each agent to check sign-in and connection status.

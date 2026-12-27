@@ -19,7 +19,7 @@ path=("${(@)path:#*/fnm_multishells/*/bin}")
 eval "$(fnm env --shell zsh --use-on-cd)"
 
 # bun completions
-source "$HOME/.bun/_bun"
+[[ -r "$HOME/.bun/_bun" ]] && source "$HOME/.bun/_bun"
 
 # history (shared across terminals)
 HISTSIZE=5000

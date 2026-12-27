@@ -1,159 +1,96 @@
 #!/usr/bin/env bash
-
 set -euo pipefail
 
-export PATH="${HOME}/.opencode/bin:${HOME}/.local/bin:${HOME}/.bun/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/local/sbin:${PATH}"
-
-DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-THEME="$DOTFILES_DIR/config/themes/scripts/theme.sh"
-
-say() {
-  printf '%s\n' "$1"
-}
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+theme="$root/config/themes/scripts/theme.sh"
+export PATH="$HOME/.opencode/bin:$HOME/.local/bin:$HOME/.bun/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/local/sbin:$PATH"
 
 fail() {
-  printf 'error: %s\n' "$1" >&2
+  printf 'dot: %s\n' "$1" >&2
   exit 1
 }
 
-need_cmd() {
-  command -v "$1" >/dev/null 2>&1 || fail "missing command: $1"
-}
+bootstrap() {
+  command -v brew >/dev/null || fail "Install Homebrew first"
+  brew bundle --file="$root/Brewfile"
 
-install_packages() {
-  need_cmd brew
-  brew bundle --file="${DOTFILES_DIR}/Brewfile"
-}
-
-install_oh_my_zsh() {
-  local omz_dir="${HOME}/.oh-my-zsh"
-
-  if [[ -d "${omz_dir}/.git" ]]; then
-    say "ok: oh-my-zsh"
-    return 0
+  if [[ ! -x "$HOME/.bun/bin/bun" ]]; then
+    # Leave shell profiles to Stow.
+    curl -fsSL https://bun.sh/install | SHELL=sh BUN_INSTALL="$HOME/.bun" bash
   fi
+  SHELL=/bin/zsh "$HOME/.bun/bin/bun" completions > "$HOME/.bun/_bun"
+  "$HOME/.bun/bin/bun" install --cwd "$root/mcp" --frozen-lockfile --ignore-scripts
 
-  if [[ -e "${omz_dir}" ]]; then
-    fail "~/.oh-my-zsh exists but is not a git checkout"
+  if ! "$HOME/.opencode/bin/opencode" --version >/dev/null 2>&1; then
+    curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path
+    "$HOME/.opencode/bin/opencode" --version
   fi
-
-  need_cmd git
-  say "installing: oh-my-zsh"
-  git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git "${omz_dir}"
-}
-
-install_bun() {
-  local bun_dir="${HOME}/.bun"
-  local bun_bin="${bun_dir}/bin/bun"
-  local bun_completion="${bun_dir}/_bun"
-
-  if [[ -x "${bun_bin}" ]] && [[ -f "${bun_completion}" ]]; then
-    say "ok: bun"
-    return 0
+  if [[ ! -d "$HOME/.oh-my-zsh/.git" ]]; then
+    [[ ! -e "$HOME/.oh-my-zsh" ]] || fail "~/.oh-my-zsh exists but is not a Git checkout"
+    git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git "$HOME/.oh-my-zsh"
   fi
-
-  need_cmd bash
-  need_cmd curl
-  need_cmd unzip
-
-  say "installing: bun"
-  SHELL=sh BUN_INSTALL="${bun_dir}" bash -c "$(curl -fsSL https://bun.sh/install)"
-  "${bun_bin}" completions > "${bun_completion}"
-}
-
-install_opencode() {
-  local opencode_bin="${HOME}/.opencode/bin/opencode"
-
-  if [[ -x "${opencode_bin}" ]] && "${opencode_bin}" --version >/dev/null 2>&1; then
-    say "ok: opencode"
-    return 0
-  fi
-
-  need_cmd bash
-  need_cmd curl
-  say "installing: opencode"
-  curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path
-
-  "${opencode_bin}" --version >/dev/null 2>&1 || fail "opencode installation failed"
 }
 
 stow_packages() {
-  stow "$@" -R -d "$DOTFILES_DIR" -t "$HOME" home agents || return
-  stow "$@" -R -d "$DOTFILES_DIR" -t "$HOME/.config" config || return
-  stow "$@" -R -d "$DOTFILES_DIR" -t "$HOME/.local/bin" bin
+  stow "$@" -R -d "$root" -t "$HOME" home agents || return
+  stow "$@" -R -d "$root" -t "$HOME/.config" config || return
+  stow "$@" -R -d "$root" -t "$HOME/.local/bin" bin
 }
 
-restow() {
-  need_cmd stow
-  local file target
-  # Keep runtime-writing tools from populating the stowed source directories.
+seed() {
+  if [[ ! -e "$2" && ! -L "$2" ]]; then
+    install -m 600 "$root/defaults/$1" "$2"
+  fi
+}
+
+deploy() {
+  local file
+  # Keep writable directories local so Stow only links their managed files.
   mkdir -p "$HOME"/{.codex,.claude,.pi/agent,.gemini/antigravity-cli,.gemini/config,.local/bin} \
     "$HOME"/.config/{codemode-mcp-gateway,zed/extensions,tmux-palette}
   stow_packages -n
   stow_packages
-  # AGY rewrites its own settings. Only seed missing files on a fresh install.
   for file in antigravity-cli/settings.json config/config.json config/mcp_config.json; do
-    target="$HOME/.gemini/$file"
-    if [[ ! -e "$target" && ! -L "$target" ]]; then
-      install -m 600 "$DOTFILES_DIR/defaults/agy/$file" "$target"
-    fi
+    seed "agy/$file" "$HOME/.gemini/$file"
   done
 }
 
 doctor() {
-  local missing=0
-  local commands=(agy bat brew bun cc claude codex curl delta eza fd fnm fzf git jq lazygit nvim opencode pi prettier prettierd rg starship stow stylua tar tmux tree-sitter unzip yazi yq zig zoxide zsh)
-  local paths=(
-    "${HOME}/.bun/_bun"
-    "${HOME}/.agents/skills"
-    "${HOME}/.claude/settings.json"
-    "${HOME}/.claude/skills"
-    "${HOME}/.claude/statusline-command.sh"
-    "${HOME}/.codex/config.toml"
-    "${HOME}/.pi/agent/settings.json"
-    "${HOME}/.pi/agent/models.json"
-    "${HOME}/.pi/agent/mcp.json"
-    "${HOME}/.gemini/antigravity-cli/settings.json"
-    "${HOME}/.gemini/antigravity-cli/title.sh"
-    "${HOME}/.gemini/config/config.json"
-    "${HOME}/.gemini/config/mcp_config.json"
-    "${HOME}/.config/codemode-mcp-gateway/config.json"
-    "${HOME}/.local/bin/gw"
-    "${HOME}/.oh-my-zsh/oh-my-zsh.sh"
-    "${HOME}/.config/lazygit/config.yml"
-    "${HOME}/.config/current-theme"
-    "/opt/homebrew/opt/fzf/shell/key-bindings.zsh"
-    "/opt/homebrew/opt/fzf-tab/share/fzf-tab/fzf-tab.zsh"
-    "/opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
-    "/opt/homebrew/share/zsh-completions"
-    "/opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+  local cmd path paths missing=0
+  local commands=(agy bat brew bun cc claude codex curl delta eza fd fnm fzf git jq lazygit
+    luajit node nvim opencode pi prettier prettierd python3 rex rg starship stow stylua tar
+    tmux tree-sitter unzip yazi yq zig zoxide zsh)
+  paths=(
+    "$HOME"/{.bun/_bun,.agents/skills,.oh-my-zsh/oh-my-zsh.sh,.codex/config.toml}
+    "$HOME"/.claude/{settings.json,statusline-command.sh}
+    "$HOME"/.pi/agent/{settings,models,mcp}.json
+    "$HOME"/.gemini/antigravity-cli/{settings.json,title.sh}
+    "$HOME"/.gemini/config/{config,mcp_config}.json
+    "$HOME"/.config/{codemode-mcp-gateway/config.json,lazygit/config.yml,current-theme/opencode.json}
+    "$HOME"/.config/themes/scripts/{theme.sh,picker.py}
+    "$HOME"/.local/bin/{gw,codex-gateway-headers}
+    "$root/mcp/node_modules/mcp-remote/dist/proxy.js"
+    /opt/homebrew/opt/fzf/shell/key-bindings.zsh
+    /opt/homebrew/opt/fzf-tab/share/fzf-tab/fzf-tab.zsh
+    /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+    /opt/homebrew/share/zsh-completions
+    /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
   )
-
   for cmd in "${commands[@]}"; do
-    if command -v "$cmd" >/dev/null 2>&1; then
-      say "ok: $cmd"
-    else
-      say "missing: $cmd"
+    if ! command -v "$cmd" >/dev/null; then
+      echo "missing: $cmd"
       missing=1
     fi
   done
-
   for path in "${paths[@]}"; do
-    if [[ -e "$path" ]]; then
-      say "ok: $path"
-    else
-      say "missing: $path"
+    if [[ ! -e "$path" ]]; then
+      echo "missing: $path"
       missing=1
     fi
   done
-
-  if stow_packages -n >/dev/null; then
-    say "ok: stow dry-run"
-  else
-    say "warning: stow dry-run reported conflicts"
-    missing=1
-  fi
-
+  [[ -e "$HOME/.claude/skills" ]] || echo "optional: ~/.claude/skills is absent"
+  stow_packages -n || fail "Stow dry-run failed"
+  echo "ok: Stow dry-run"
   return "$missing"
 }
 
@@ -161,53 +98,24 @@ usage() {
   cat <<'EOF'
 Usage: ./dot <command>
 
-Commands:
-  init    install bundle, Bun, OpenCode, Oh My Zsh, and stow files
-  stow    restow managed files into $HOME
-  mcp     manage project servers: ./dot mcp <list|diff|sync|doctor>
-  theme   switch terminal theme: ./dot theme <name|list|pick>
-  doctor  check core commands and stow health
+  init                         Install packages, bootstrap tools and deploy
+  stow                         Refresh links, defaults and current theme
+  doctor                       Check dependencies, paths and Stow conflicts
+  theme <name|list|pick>       Switch, list or preview themes
+  mcp <list|diff|sync|doctor>  Manage work MCP servers
 EOF
 }
 
-main() {
-  local command="${1:-help}"
-
-  case "$command" in
-    init)
-      install_packages
-      install_bun
-      install_opencode
-      install_oh_my_zsh
-      restow
-      "$THEME" --ensure
-      ;;
-    stow)
-      restow
-      "$THEME" --ensure
-      ;;
-    theme)
-      shift
-      exec "$THEME" "$@"
-      ;;
-    mcp)
-      need_cmd bun
-      shift
-      exec bun --no-env-file "$DOTFILES_DIR/mcp/sync.ts" "$@"
-      ;;
-    doctor)
-      doctor
-      ;;
-    help|-h|--help)
-      usage
-      ;;
-    *)
-      usage
-      fail "unknown command: $command"
-      ;;
-  esac
-}
-
-if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
-  main "$@"
-fi
+case "${1:-help}" in
+  init|stow)
+    if [[ "$1" == init ]]; then bootstrap; fi
+    deploy
+    "$theme" --ensure
+    echo "Deployed dotfiles. Run ./dot doctor to check dependencies."
+    ;;
+  theme) shift; exec "$theme" "$@" ;;
+  mcp) shift; exec bun --no-env-file "$root/mcp/sync.ts" "$@" ;;
+  doctor) doctor ;;
+  help|-h|--help) usage ;;
+  *) usage >&2; exit 1 ;;
+esac

@@ -10,9 +10,12 @@ brew "git"
 brew "git-delta"
 brew "jq"
 brew "lazygit"
+brew "luajit"
 brew "neovim"
+brew "node"
 brew "prettier"
-brew "prettierd"
+# Avoid a link conflict with the npm installation on existing machines.
+brew "prettierd" unless File.executable?("#{HOMEBREW_PREFIX}/lib/node_modules/@fsouza/prettierd/bin/prettierd")
 brew "ripgrep"
 brew "starship"
 brew "stow"
