@@ -45,9 +45,29 @@ Stow links these four directories. Edit a linked file here or at its destination
 | `agents/` | `~/` | `.agents/skills`, `.claude`, `.codex`, `.gemini` and `.pi` |
 | `bin/` | `~/.local/bin/` | Executable helpers |
 
-`defaults/` supplies initial settings for apps that write their own files. Stow setup only copies missing files. Edit local preferences in `~/.gemini/`, `~/.config/opencode/cli.json` and `~/.config/lazygit/config.yml`. Change the defaults for future installations. The theme switcher updates theme fields in the live copies. OpenCode's `opencode.json` stays linked. `mcp/` and `tests/` stay in the checkout.
+`defaults/` supplies initial settings for apps that write their own files. Stow setup only copies missing files. Edit local preferences in `~/.gemini/`, `~/.config/opencode/cli.json` and `~/.config/lazygit/config.yml`. Change the defaults for future installations. The theme switcher updates theme fields in the live copies. OpenCode's `opencode.json` stays linked.
 
-On a machine still using the single `home/` package, back up local changes, including the two writable settings files, OpenCode service registration and custom themes. Run `stow -D -d "$PWD" -t "$HOME" home` from the old checkout **before** updating. After updating, move any leftover app data out of `home/.config/`, restore writable files to real directories under `~/.config/`, then run `./dot stow`. Never commit `service.json`.
+### What runs when
+
+Everyday editing uses the linked files directly. Keep the checkout in place. Neither the shell nor the editor runs `dot` at startup.
+
+| Task | Tools |
+| --- | --- |
+| Deploy links | Bash and GNU Stow |
+| Apply a theme | Bash, jq and yq |
+| Preview themes | fzf and Python 3 (standard library only) |
+| Run Rex and Neovim configs | Each app's built-in Lua; LuaJIT runs the Rex tests |
+| Sync work MCP settings | Bun runs TypeScript in `mcp/`; AGY uses Node.js for its header bridge |
+
+Shared skills live at `~/.agents/skills`. A separate `~/.claude/skills` directory is optional.
+
+### Updating an older checkout
+
+For machines still using the single `home/` package:
+
+1. Back up local changes, including OpenCode's `cli.json`, `service.json`, custom themes and LazyGit's `config.yml`. Never commit `service.json`.
+2. Run `stow -D -d "$PWD" -t "$HOME" home` from the old checkout **before** updating.
+3. After updating, move any leftover app data out of `home/.config/`. Restore the writable files to real directories under `~/.config/`, then run `./dot stow`.
 
 ### Work MCP servers
 
