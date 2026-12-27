@@ -1,5 +1,6 @@
 .DS_Store
 backups/
+mcp/node_modules/
 
 # OpenCode generated content
 home/.config/opencode/.git/

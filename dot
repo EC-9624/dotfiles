@@ -81,8 +81,16 @@ install_opencode() {
 
 restow() {
   need_cmd stow
+  local file target
   # Keep runtime-writing tools from populating the stowed source directories.
   mkdir -p "${HOME}/.codex" "${HOME}/.claude" "${HOME}/.pi/agent" "${HOME}/.gemini/antigravity-cli" "${HOME}/.gemini/config" "${HOME}/.local/bin" "${HOME}/.config/codemode-mcp-gateway" "${HOME}/.config/zed/extensions"
+  # AGY rewrites its own settings. Only seed missing files on a fresh install.
+  for file in antigravity-cli/settings.json config/config.json config/mcp_config.json; do
+    target="$HOME/.gemini/$file"
+    if [[ ! -e "$target" && ! -L "$target" ]]; then
+      install -m 600 "$DOTFILES_DIR/defaults/agy/$file" "$target"
+    fi
+  done
   stow -R -d "${DOTFILES_DIR}" -t "${HOME}" home
 }
 
@@ -221,6 +229,7 @@ Usage: ./dot <command>
 Commands:
   init    install bundle, Bun, OpenCode, Oh My Zsh, and stow files
   stow    restow managed files into $HOME
+  mcp     manage project servers: ./dot mcp <list|diff|sync|doctor>
   theme   switch terminal theme: ./dot theme <name>
   doctor  check core commands and stow health
 EOF
@@ -244,6 +253,11 @@ main() {
       ;;
     theme)
       set_theme "${2:-}"
+      ;;
+    mcp)
+      need_cmd bun
+      shift
+      bun --no-env-file "$DOTFILES_DIR/scripts/mcp.ts" "$@"
       ;;
     doctor)
       doctor

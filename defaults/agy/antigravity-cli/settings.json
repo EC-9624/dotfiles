@@ -15,16 +15,7 @@
     "enabled": true
   },
   "toolPermission": "always-proceed",
-  "trustedWorkspaces": [
-    "/Users/eakudompong.chanoknan/Code/personal",
-    "/Users/eakudompong.chanoknan/Code/dotfiles",
-    "/Users/eakudompong.chanoknan/Code/prtimes-dev-docker/prtimes-frontend/src",
-    "/Users/eakudompong.chanoknan/Code/patrol",
-    "/Users/eakudompong.chanoknan/Code/prtimes-dev-docker/web/prtimes-source",
-    "/Users/eakudompong.chanoknan/Code/personal/typespace",
-    "/Users/eakudompong.chanoknan/Code/personal/prosemirror-odin",
-    "/Users/eakudompong.chanoknan/Code/personal/prosemirror-rs"
-  ],
+  "trustedWorkspaces": [],
   "useTerminalCursor": true,
   "verbosity": "high"
 }
