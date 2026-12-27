@@ -24,16 +24,10 @@ const key = ".local/state/dotfiles/mcp/secrets/TEST_KEY";
 
 beforeEach(() => {
   home = realpathSync(mkdtempSync(join(tmpdir(), "dot-mcp-")));
-  for (const dir of ["scripts", "mcp", ".local/state/dotfiles/mcp/secrets"])
+  for (const dir of ["mcp", ".local/state/dotfiles/mcp/secrets"])
     mkdirSync(path(dir), {recursive: true});
-  copyFileSync(
-    join(import.meta.dir, "../scripts/mcp.ts"),
-    path("scripts/mcp.ts"),
-  );
-  symlinkSync(
-    join(import.meta.dir, "../mcp/node_modules"),
-    path("mcp/node_modules"),
-  );
+  copyFileSync(join(import.meta.dir, "sync.ts"), path("mcp/sync.ts"));
+  symlinkSync(join(import.meta.dir, "node_modules"), path("mcp/node_modules"));
   writeFileSync(
     path("mcp/work.json"),
     JSON.stringify({
@@ -64,7 +58,7 @@ afterEach(() => rmSync(home, {recursive: true, force: true}));
 
 function run(command: string, status = 0) {
   const result = Bun.spawnSync(
-    [process.execPath, "--no-env-file", path("scripts/mcp.ts"), command],
+    [process.execPath, "--no-env-file", path("mcp/sync.ts"), command],
     {
       env: {...process.env, HOME: home, GIT_CONFIG_GLOBAL: "/dev/null"},
     },

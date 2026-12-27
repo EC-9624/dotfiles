@@ -15,7 +15,7 @@ type Config = Record<string, unknown>;
 
 const home = resolve(homedir());
 const state = ".local/state/dotfiles/mcp";
-const catalog = join(import.meta.dir, "../mcp");
+const catalog = import.meta.dir;
 const files = {
   opencode: "opencode.json",
   pi: ".pi/mcp.json",

@@ -61,7 +61,7 @@ On a new machine:
 3. Ensure each checkout ignores `/opencode.json`, `/.pi/mcp.json` and `/.agents/mcp_config.json`, using `.git/info/exclude` for local rules. Sync requires regular JSON files or missing targets.
 4. Preview, sync, and trust the workspaces in Pi and AGY where appropriate. Use `/mcp` inside each agent to check sign-in and connection status.
 
-Run the isolated tests with `bun test tests/mcp.test.ts`.
+The sync script and its Bun dependencies live in `mcp/`. Run the isolated tests with `bun test mcp/sync.test.ts`.
 
 ### Status line
 

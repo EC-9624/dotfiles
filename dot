@@ -263,7 +263,7 @@ main() {
     mcp)
       need_cmd bun
       shift
-      bun --no-env-file "$DOTFILES_DIR/scripts/mcp.ts" "$@"
+      exec bun --no-env-file "$DOTFILES_DIR/mcp/sync.ts" "$@"
       ;;
     doctor)
       doctor
