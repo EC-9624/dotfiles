@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HELPER = ROOT / "home/.config/rex/apply-picker-theme.sh"
+HELPER = ROOT / "config/rex/apply-picker-theme.sh"
 
 
 class PiThemeTest(unittest.TestCase):
@@ -17,7 +17,7 @@ class PiThemeTest(unittest.TestCase):
         home = Path(scratch.name)
         config = home / ".config"
         config.mkdir()
-        (config / "themes").symlink_to(ROOT / "home/.config/themes", target_is_directory=True)
+        (config / "themes").symlink_to(ROOT / "config/themes", target_is_directory=True)
         (config / "current-theme").symlink_to(config / "themes/catppuccin", target_is_directory=True)
         self.stage = config / "stage"
         self.stage.mkdir()

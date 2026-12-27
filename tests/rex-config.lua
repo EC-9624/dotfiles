@@ -1,5 +1,5 @@
 -- Run from the repository root: luajit tests/rex-config.lua
-package.path = "home/.config/rex/?.lua;" .. package.path
+package.path = "config/rex/?.lua;" .. package.path
 
 local actions, bindings = {}, {}
 local action_count, binding_count = 0, 0
@@ -18,13 +18,13 @@ rex = {
 	end,
 }
 
-assert(loadfile("home/.config/rex/init.lua"))()
+assert(loadfile("config/rex/init.lua"))()
 assert(action_count == 6, "expected popup and floating actions")
 assert(binding_count == 33, "expected all shortcuts")
 for _, name in ipairs({ "popups", "floating", "keys" }) do
 	assert(package.loaded[name] == true, name .. " should initialize itself without returning a factory")
 end
-assert(loadfile("home/.config/rex/init.lua"))() -- require must not register anything twice.
+assert(loadfile("config/rex/init.lua"))() -- require must not register anything twice.
 assert(action_count == 6 and binding_count == 33)
 assert(bindings["ctrl+space>f"].action == "toggle_centered_float")
 assert(bindings["ctrl+space>t"].action == "popup_shell")

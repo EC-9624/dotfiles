@@ -7,9 +7,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HELPER = ROOT / "home/.config/rex/apply-picker-theme.sh"
-AGY_TITLE = ROOT / "home/.gemini/antigravity-cli/title.sh"
-CLAUDE_STATUSLINE = ROOT / "home/.claude/statusline-command.sh"
+HELPER = ROOT / "config/rex/apply-picker-theme.sh"
+AGY_TITLE = ROOT / "agents/.gemini/antigravity-cli/title.sh"
+CLAUDE_STATUSLINE = ROOT / "agents/.claude/statusline-command.sh"
 
 
 class StatuslineThemeTest(unittest.TestCase):
@@ -19,7 +19,7 @@ class StatuslineThemeTest(unittest.TestCase):
         self.home = Path(scratch.name)
         self.config = self.home / ".config"
         self.config.mkdir()
-        (self.config / "themes").symlink_to(ROOT / "home/.config/themes", target_is_directory=True)
+        (self.config / "themes").symlink_to(ROOT / "config/themes", target_is_directory=True)
         (self.config / "current-theme").symlink_to(
             self.config / "themes/catppuccin", target_is_directory=True
         )

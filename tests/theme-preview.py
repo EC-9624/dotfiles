@@ -4,7 +4,7 @@ import threading
 import unittest
 from pathlib import Path
 
-Preview = runpy.run_path(str(Path(__file__).resolve().parents[1] / "home/.config/rex/theme-picker.py"))["Preview"]
+Preview = runpy.run_path(str(Path(__file__).resolve().parents[1] / "config/rex/theme-picker.py"))["Preview"]
 
 
 class SlowPreview(Preview):

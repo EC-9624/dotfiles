@@ -17,7 +17,7 @@ git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 
 Skip the TPM clone if already installed. In tmux, press `Ctrl+Space`, then `Shift+I` to install plugins.
 
-`./dot init` installs the Homebrew bundle, Bun, OpenCode, and Oh My Zsh, then links `home/` into `$HOME`. Install Codex, Claude Code, [Pi](https://pi.dev/), Antigravity, and Rex separately. Back up and reconcile existing config files if Stow reports conflicts.
+`./dot init` installs the [Brewfile](Brewfile), Bun, OpenCode, and Oh My Zsh, then runs Stow. Install Codex, Claude Code, [Pi](https://pi.dev/), Antigravity, and Rex separately. Back up and reconcile existing config files if Stow reports conflicts.
 
 ## Commands
 
@@ -34,20 +34,18 @@ Skip the TPM clone if already installed. In tmux, press `Ctrl+Space`, then `Shif
 
 ## Configuration
 
-Edit files under `home/`; Stow links them to the matching paths in `$HOME`.
+Stow links these four directories. Edit a linked file here or at its destination, then reload the application. Run `./dot stow` after adding or moving files.
 
-| Tool | Config under `home/` |
-| --- | --- |
-| Shell | `.zshenv`, `.zprofile`, `.zshrc` |
-| Ghostty | `.config/ghostty/config` |
-| tmux | `.config/tmux/tmux.conf` |
-| Rex | `.config/rex/` (`keys.lua`, `popups.lua`, `floating.lua`) |
-| Neovim | `.config/nvim/` |
-| OpenCode (`oc`) | `.config/opencode/opencode.json`, `cli.json` |
-| Codex | `.codex/config.toml` |
-| Claude Code (`cc`) | `.claude/settings.json` |
-| Pi | `.pi/agent/settings.json`, `models.json`, `mcp.json` |
-| Antigravity (`agy`) | `.gemini/antigravity-cli/title.sh`; Stow setup copies missing settings from `defaults/agy/` once |
+| Directory | Destination | Contents |
+| --- | --- | --- |
+| `home/` | `~/` | Zsh, Git, Vim and npm dotfiles |
+| `config/` | `~/.config/` | Neovim, Rex, themes, OpenCode, tmux, Ghostty, Yazi, Zed and other app configs |
+| `agents/` | `~/` | `.agents/skills`, `.claude`, `.codex`, `.gemini` and `.pi` |
+| `bin/` | `~/.local/bin/` | Executable helpers |
+
+`defaults/agy/` seeds missing Antigravity settings once. `mcp/` and `tests/` stay in the checkout.
+
+On a machine still using the single `home/` package, back up local changes and run `stow -D -d "$PWD" -t "$HOME" home` from the old checkout **before** updating. Then run `./dot stow` with the new layout.
 
 ### Work MCP servers
 
@@ -70,7 +68,5 @@ Run the isolated tests with `bun test tests/mcp.test.ts`.
 The Claude Code status line follows the active OpenCode theme.
 
 `scripts/` holds the Yazi theme generator; `tests/` holds the Rex and theme tests.
-
-`packages/bundle` lists Homebrew dependencies. Agents share skills from `home/.agents/skills/`.
 
 Keep credentials, session history, and caches outside Git. Codex and Pi can update managed settings at runtime; review diffs before committing.

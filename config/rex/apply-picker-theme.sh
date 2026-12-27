@@ -3,7 +3,7 @@
 set -euo pipefail
 export PATH="${HOME}/.opencode/bin:${HOME}/.local/bin:${HOME}/.bun/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/local/sbin:${PATH}"
 # The picker passes its sibling's resolved path, even when launched via Stow.
-source "$(dirname "$0")/../../../lib/theme.sh"
+source "$(dirname "$0")/../../lib/theme.sh"
 
 stage="$2"
 themes="${HOME}/.config/themes"

@@ -1,6 +1,6 @@
 -- Run with: nvim --headless -u NONE -l scripts/sync-theme-syntax.lua [--check]
 local root = vim.fn.fnamemodify(arg[0], ":p:h:h")
-vim.opt.runtimepath:prepend(root .. "/home/.config/nvim")
+vim.opt.runtimepath:prepend(root .. "/config/nvim")
 local tokens = require("0xec.theme.tokens")
 
 local themes = {
@@ -46,7 +46,7 @@ local function xml(text)
 end
 
 for name, title in pairs(themes) do
-	local directory = root .. "/home/.config/themes/" .. name
+	local directory = root .. "/config/themes/" .. name
 	local color = tokens.load(directory .. "/opencode.json", "dark")
 	local lines = {
 		'<?xml version="1.0" encoding="UTF-8"?>',

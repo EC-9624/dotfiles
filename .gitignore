@@ -3,30 +3,34 @@ backups/
 mcp/node_modules/
 
 # OpenCode generated content
-home/.config/opencode/.git/
-home/.config/opencode/node_modules/
-home/.config/opencode/service.json
-home/.config/opencode/state/
-home/.config/opencode/themes/
+config/opencode/.git/
+config/opencode/node_modules/
+config/opencode/service.json
+config/opencode/state/
+config/opencode/themes/
+home/.config/opencode/
 
 # Agent runtime state; only selected portable configuration belongs in git
-home/.agents/skills/synced/
-home/.claude.json
-home/.claude/*
-!home/.claude/settings.json
-!home/.claude/skills
-!home/.claude/statusline-command.sh
-home/.codex/*
-!home/.codex/config.toml
-home/.pi/*
-!home/.pi/agent/
-home/.pi/agent/*
-!home/.pi/agent/settings.json
-!home/.pi/agent/models.json
-!home/.pi/agent/mcp.json
+agents/.agents/skills/synced/
+agents/.claude.json
+agents/.claude/*
+!agents/.claude/settings.json
+!agents/.claude/statusline-command.sh
+agents/.codex/*
+!agents/.codex/config.toml
+agents/.pi/*
+!agents/.pi/agent/
+agents/.pi/agent/*
+!agents/.pi/agent/settings.json
+!agents/.pi/agent/models.json
+!agents/.pi/agent/mcp.json
+agents/.gemini/*
+!agents/.gemini/antigravity-cli/
+agents/.gemini/antigravity-cli/*
+!agents/.gemini/antigravity-cli/title.sh
 
 # Retired My CodeMode: keep any local OAuth state or scratch files untracked
-home/.config/my-codemode/*
+config/my-codemode/*
 home/.local/state/my-codemode/
 home/.local/share/codemode-mcp-gateway/
 home/.local/state/codemode-mcp-gateway/
@@ -35,12 +39,12 @@ home/.local/state/codemode-mcp-gateway/
 .opencode/plans/
 
 # Local tmux plugins managed by TPM
-home/.config/tmux/plugins/
+config/tmux/plugins/
 
 # Zed Blood dev extension build artifacts
-home/.config/zed/extensions/blood/target/
-home/.config/zed/extensions/blood/grammars/
-home/.config/zed/extensions/blood/extension.wasm
+config/zed/extensions/blood/target/
+config/zed/extensions/blood/grammars/
+config/zed/extensions/blood/extension.wasm
 
 # Local-only overrides (never commit)
 home/.gitconfig.local
@@ -55,21 +59,21 @@ home/.gnupg/
 home/.aws/
 home/.docker/
 home/.kube/
-home/.config/gh/
-home/.config/op/
-home/.config/1Password/
+config/gh/
+config/op/
+config/1Password/
 
-# Env files anywhere under home/
-home/**/.env
-home/**/.env.*
-home/**/*.env
+# Env files
+.env
+.env.*
+*.env
 
 # Common token / key file shapes
-home/**/*.pem
-home/**/*.key
-home/**/id_rsa*
-home/**/id_ed25519*
-home/**/*.token
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*.token
 
 # Pi session exports
 pi-session-*.html

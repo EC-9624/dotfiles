@@ -1,5 +1,5 @@
 -- Run from the repository root: luajit tests/rex-floating.lua
-local module_path = "home/.config/rex/floating.lua"
+local module_path = "config/rex/floating.lua"
 local function copy(value)
 	if type(value) ~= "table" then
 		return value
