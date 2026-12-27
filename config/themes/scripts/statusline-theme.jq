@@ -38,7 +38,7 @@ def bg($palette; $token):
 
 (.base * .dark) as $p
 | [
-    "# Generated from OpenCode theme tokens by lib/statusline-theme.jq.",
+    "# Generated from OpenCode theme tokens by statusline-theme.jq.",
     "THEME_TEXT=$'\(fg($p; "text.base"))'",
     "THEME_MUTED=$'\(fg($p; "text.muted"))'",
     "THEME_BORDER=$'\(fg($p; "border.base"))'",

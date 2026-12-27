@@ -6,8 +6,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-HELPER = ROOT / "config/rex/apply-picker-theme.sh"
+ROOT = Path(__file__).resolve().parents[2]
+HELPER = ROOT / "config/themes/scripts/apply-picker-theme.sh"
 
 
 class PiThemeTest(unittest.TestCase):

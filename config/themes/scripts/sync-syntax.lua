@@ -1,6 +1,6 @@
--- Run with: nvim --headless -u NONE -l scripts/sync-theme-syntax.lua [--check]
-local root = vim.fn.fnamemodify(arg[0], ":p:h:h")
-vim.opt.runtimepath:prepend(root .. "/config/nvim")
+-- Run with: nvim --headless -u NONE -l config/themes/scripts/sync-syntax.lua [--check]
+local root = vim.fn.fnamemodify(vim.fn.resolve(arg[0]), ":p:h:h")
+vim.opt.runtimepath:prepend(vim.fs.dirname(root) .. "/nvim")
 local tokens = require("0xec.theme.tokens")
 
 local themes = {
@@ -46,12 +46,12 @@ local function xml(text)
 end
 
 for name, title in pairs(themes) do
-	local directory = root .. "/config/themes/" .. name
+	local directory = root .. "/" .. name
 	local color = tokens.load(directory .. "/opencode.json", "dark")
 	local lines = {
 		'<?xml version="1.0" encoding="UTF-8"?>',
 		'<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">',
-		"<!-- Generated from opencode.json (dark) by scripts/sync-theme-syntax.lua. -->",
+		"<!-- Generated from opencode.json (dark) by scripts/sync-syntax.lua. -->",
 		'<plist version="1.0">',
 		"<dict>",
 		"\t<key>name</key><string>" .. xml(title) .. "</string>",
@@ -84,7 +84,7 @@ for name, title in pairs(themes) do
 	vim.list_extend(lines, { "\t</array>", "</dict>", "</plist>" })
 	local path = directory .. "/yazi.tmTheme"
 	if arg[1] == "--check" then
-		assert(vim.deep_equal(vim.fn.readfile(path), lines), path .. " is stale; run scripts/sync-theme-syntax.lua")
+		assert(vim.deep_equal(vim.fn.readfile(path), lines), path .. " is stale; run " .. arg[0])
 	else
 		assert(vim.fn.writefile(lines, path) == 0, "failed to write " .. path)
 	end

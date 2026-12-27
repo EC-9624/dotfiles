@@ -1,4 +1,4 @@
--- Run from the repository root: luajit tests/rex-config.lua
+-- Run from the repository root: luajit tests/rex/config.lua
 package.path = "config/rex/?.lua;" .. package.path
 
 local actions, bindings = {}, {}

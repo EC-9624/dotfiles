@@ -5,7 +5,7 @@ set -euo pipefail
 export PATH="${HOME}/.opencode/bin:${HOME}/.local/bin:${HOME}/.bun/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/local/sbin:${PATH}"
 
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source "$DOTFILES_DIR/lib/theme.sh"
+THEME="$DOTFILES_DIR/config/themes/scripts/theme.sh"
 
 say() {
   printf '%s\n' "$1"
@@ -100,77 +100,6 @@ restow() {
   done
 }
 
-set_theme() (
-  local name="${1:-}"
-  local themes_dir="${HOME}/.config/themes"
-  local theme_dir="${themes_dir}/${name}"
-  local current_theme="${HOME}/.config/current-theme"
-  local opencode_dir="${XDG_CONFIG_HOME:-${HOME}/.config}/opencode"
-  local opencode_cli="${opencode_dir}/cli.json"
-  local opencode_new_theme=false
-  local lazygit_config="${HOME}/.config/lazygit/config.yml"
-  local stage
-
-  if [[ ! "$name" =~ ^[a-z0-9][a-z0-9-]*$ ]]; then
-    fail "invalid theme name: ${name:-<empty>}"
-  fi
-
-  if [[ ! -d "$theme_dir" ]]; then
-    fail "theme does not exist: $theme_dir"
-  fi
-
-  need_cmd jq
-  jq -e 'type == "object"' "${theme_dir}/opencode.json" >/dev/null || fail "invalid OpenCode theme JSON: ${theme_dir}/opencode.json"
-
-  if [[ "$name" != opencode && ! -f "${opencode_dir}/themes/dotfiles-${name}.json" ]]; then
-    opencode_new_theme=true
-  fi
-  mkdir -p "$opencode_dir"
-  if [[ -e "$current_theme" && ! -L "$current_theme" ]]; then
-    fail "expected a symlink at $current_theme"
-  fi
-  stage="$(mktemp -d "${current_theme}.XXXXXX")"
-  trap 'rm -rf -- "$stage"' EXIT
-  stage_live_selection "$theme_dir" "$opencode_cli" "$stage"
-  if [[ -f "$theme_dir/lazygit.yml" ]]; then
-    need_cmd yq
-    stage_lazygit_selection "$theme_dir/lazygit.yml" "$lazygit_config" "$stage/lazygit.yml"
-  fi
-
-  prepare_theme_session "$stage" "$themes_dir" "$opencode_dir"
-  ensure_rex_palette "$theme_dir" "$stage" || true
-  if [[ -f "$stage/lazygit.yml" ]]; then
-    cat "$stage/lazygit.yml" > "$lazygit_config"
-  fi
-  activate_live_theme "$theme_dir" "$opencode_cli" "$stage"
-  refresh_theme_tools
-
-  say "theme: $name"
-  if [[ "$opencode_new_theme" == true ]]; then
-    say "OpenCode: reopen TUIs that were open before the named themes were installed"
-  fi
-  say "reopen Yazi or lazygit for app-specific colors; reload Ghostty with Cmd+Shift+, if used"
-)
-
-ensure_theme() {
-  local opencode_dir="${XDG_CONFIG_HOME:-${HOME}/.config}/opencode"
-  local preset
-
-  if [[ ! -e "${HOME}/.config/current-theme" ]]; then
-    set_theme tokyo-night
-  else
-    preset="$(basename "$(readlink "${HOME}/.config/current-theme")")"
-    if [[ ! -f "${opencode_dir}/cli.json" || ( "$preset" != opencode && ! -f "${opencode_dir}/themes/dotfiles-${preset}.json" ) ]] \
-      || jq -e '.theme.name == "current"' "${opencode_dir}/cli.json" >/dev/null; then
-      set_theme "$preset"
-    else
-      install_opencode_themes "${HOME}/.config/themes" "${opencode_dir}/themes"
-      apply_pi_theme "${HOME}/.config/themes/${preset}"
-      apply_statusline_theme "${HOME}/.config/themes/${preset}"
-    fi
-  fi
-}
-
 doctor() {
   local missing=0
   local commands=(agy bat brew bun cc claude codex curl delta eza fd fnm fzf git jq lazygit nvim opencode pi prettier prettierd rg starship stow stylua tar tmux tree-sitter unzip yazi yq zig zoxide zsh)
@@ -236,7 +165,7 @@ Commands:
   init    install bundle, Bun, OpenCode, Oh My Zsh, and stow files
   stow    restow managed files into $HOME
   mcp     manage project servers: ./dot mcp <list|diff|sync|doctor>
-  theme   switch terminal theme: ./dot theme <name>
+  theme   switch terminal theme: ./dot theme <name|list|pick>
   doctor  check core commands and stow health
 EOF
 }
@@ -251,14 +180,15 @@ main() {
       install_opencode
       install_oh_my_zsh
       restow
-      ensure_theme
+      "$THEME" --ensure
       ;;
     stow)
       restow
-      ensure_theme
+      "$THEME" --ensure
       ;;
     theme)
-      set_theme "${2:-}"
+      shift
+      exec "$THEME" "$@"
       ;;
     mcp)
       need_cmd bun

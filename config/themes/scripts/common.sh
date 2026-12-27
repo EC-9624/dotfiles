@@ -1,4 +1,8 @@
-# Shared Bash operations. Callers own PATH, shell options and their stage directory.
+# Shared by the command and the live picker. Each caller owns its stage directory.
+themes="$HOME/.config/themes"
+oc="${XDG_CONFIG_HOME:-$HOME/.config}/opencode"
+lg="$HOME/.config/lazygit/config.yml"
+selection="$HOME/.config/current-theme"
 
 apply_pi_theme() (
   local dir="$1"

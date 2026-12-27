@@ -66,4 +66,9 @@ end
 register("shell", "Scratch Shell Popup")
 register("lazygit", "Lazygit Popup", { "lazygit" })
 register("yazi", "Yazi Popup", { "yazi" })
-register("theme", "Switch shared theme", { os.getenv("HOME") .. "/.config/rex/theme-picker.py" }, { 0.25, 0.3, 0.5, 0.4 })
+register(
+	"theme",
+	"Switch shared theme",
+	{ os.getenv("HOME") .. "/.config/themes/scripts/picker.py" },
+	{ 0.25, 0.3, 0.5, 0.4 }
+)

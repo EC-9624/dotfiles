@@ -31,6 +31,8 @@ Skip the TPM clone if already installed. In tmux, press `Ctrl+Space`, then `Shif
 | `./dot mcp sync` | Apply the work servers to OpenCode, Pi and Antigravity |
 | `./dot mcp doctor` | Check local credentials and config drift without connecting |
 | `./dot theme <name>` | Switch the shared theme |
+| `./dot theme list` | List installed presets |
+| `./dot theme pick` | Preview themes in fzf |
 
 ## Configuration
 
@@ -63,10 +65,22 @@ On a new machine:
 
 The sync script and its Bun dependencies live in `mcp/`. Run the isolated tests with `bun test mcp/sync.test.ts`.
 
-### Status line
+### Shared themes
 
-The Claude Code status line follows the active OpenCode theme.
+Presets and their scripts live in `config/themes/`. `~/.config/current-theme` selects the active preset. Ghostty, Yazi and Neovim read it directly. Claude Code and Pi use palettes generated when the theme changes.
 
-`scripts/` holds the Yazi theme generator; `tests/` holds the Rex and theme tests.
+In Rex press `Ctrl+Space`, then `Shift+T` to run `~/.config/themes/scripts/picker.py` directly. Move to preview, `Enter` to keep, `Esc` to restore. LazyGit updates on confirmation. You can also run `~/.config/themes/scripts/theme.sh <name>` without `dot`.
+
+After changing syntax colors, run `nvim --headless -u NONE -l config/themes/scripts/sync-syntax.lua` to refresh the Yazi presets.
+
+### Checks
+
+```sh
+luajit tests/rex/config.lua
+luajit tests/rex/floating.lua
+python3 -B -m unittest discover -s tests/themes
+nvim --headless -u NONE -l config/themes/scripts/sync-syntax.lua --check
+bun test mcp/sync.test.ts
+```
 
 Keep credentials, session history, and caches outside Git. Codex and Pi can update managed settings at runtime; review diffs before committing.
