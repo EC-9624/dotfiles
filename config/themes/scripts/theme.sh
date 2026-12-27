@@ -39,7 +39,7 @@ set_theme() (
   prepare_theme_session "$stage" "$themes" "$oc"
   ensure_rex_palette "$dir" "$stage" || true
   if [[ -f "$stage/lazygit.yml" ]]; then
-    cat "$stage/lazygit.yml" > "$lg"
+    /bin/mv -f "$stage/lazygit.yml" "$lg"
   fi
   activate_live_theme "$dir" "$oc/cli.json" "$stage"
   refresh_theme_tools
@@ -59,7 +59,8 @@ ensure_theme() {
   [[ -L "$selection" ]] || fail "expected a symlink at $selection"
   preset="$(basename "$(readlink "$selection")")"
   if [[ ! -f "$oc/cli.json" || ( "$preset" != opencode && ! -f "$oc/themes/dotfiles-$preset.json" ) ]] \
-    || jq -e '.theme.name == "current"' "$oc/cli.json" >/dev/null; then
+    || jq -e '.theme.name == null or .theme.name == "current"' "$oc/cli.json" >/dev/null \
+    || ! yq -e '.gui.theme != null' "$lg" >/dev/null; then
     set_theme "$preset"
   else
     install_opencode_themes "$themes" "$oc/themes"

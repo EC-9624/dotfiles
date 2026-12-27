@@ -22,7 +22,7 @@ case "$1" in
     # The live apps already show the choice. Only flush the deferred settings.
     if [[ -f "$dir/lazygit.yml" ]]; then
       stage_lazygit_selection "$dir/lazygit.yml" "$lg" "$stage/lazygit.yml"
-      cat "$stage/lazygit.yml" > "$lg"
+      /bin/mv -f "$stage/lazygit.yml" "$lg"
     fi
     refresh_theme_tools
     ;;

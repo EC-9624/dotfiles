@@ -3,6 +3,7 @@ set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 theme="$root/config/themes/scripts/theme.sh"
+opencode="${XDG_CONFIG_HOME:-$HOME/.config}/opencode"
 export PATH="$HOME/.opencode/bin:$HOME/.local/bin:$HOME/.bun/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/local/sbin:$PATH"
 
 fail() {
@@ -44,15 +45,20 @@ seed() {
 }
 
 deploy() {
-  local file
+  local file dir
   # Keep writable directories local so Stow only links their managed files.
+  for dir in "$opencode" "$HOME/.config/lazygit" "$HOME/.config/tmux-palette"; do
+    [[ ! -L "$dir" ]] || fail "Back up and unfold the old directory link first: $dir"
+  done
   mkdir -p "$HOME"/{.codex,.claude,.pi/agent,.gemini/antigravity-cli,.gemini/config,.local/bin} \
-    "$HOME"/.config/{codemode-mcp-gateway,zed/extensions,tmux-palette}
+    "$HOME"/.config/{codemode-mcp-gateway,zed/extensions,tmux-palette,opencode,lazygit} "$opencode"
   stow_packages -n
   stow_packages
   for file in antigravity-cli/settings.json config/config.json config/mcp_config.json; do
     seed "agy/$file" "$HOME/.gemini/$file"
   done
+  seed opencode/cli.json "$opencode/cli.json"
+  seed lazygit/config.yml "$HOME/.config/lazygit/config.yml"
 }
 
 doctor() {
@@ -68,6 +74,7 @@ doctor() {
     "$HOME"/.gemini/config/{config,mcp_config}.json
     "$HOME"/.config/{codemode-mcp-gateway/config.json,lazygit/config.yml,current-theme/opencode.json}
     "$HOME"/.config/themes/scripts/{theme.sh,picker.py}
+    "$opencode/cli.json"
     "$HOME"/.local/bin/{gw,codex-gateway-headers}
     "$root/mcp/node_modules/mcp-remote/dist/proxy.js"
     /opt/homebrew/opt/fzf/shell/key-bindings.zsh

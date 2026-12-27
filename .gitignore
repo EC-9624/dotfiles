@@ -9,6 +9,9 @@ config/opencode/service.json
 config/opencode/state/
 config/opencode/themes/
 home/.config/opencode/
+config/opencode/cli.json
+config/lazygit/config.yml
+config/tmux-palette/theme.json
 
 # Agent runtime state; only selected portable configuration belongs in git
 agents/.agents/skills/synced/

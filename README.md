@@ -45,9 +45,9 @@ Stow links these four directories. Edit a linked file here or at its destination
 | `agents/` | `~/` | `.agents/skills`, `.claude`, `.codex`, `.gemini` and `.pi` |
 | `bin/` | `~/.local/bin/` | Executable helpers |
 
-`defaults/agy/` seeds missing Antigravity settings once. `mcp/` and `tests/` stay in the checkout.
+`defaults/` supplies initial settings for apps that write their own files. Stow setup only copies missing files. Edit local preferences in `~/.gemini/`, `~/.config/opencode/cli.json` and `~/.config/lazygit/config.yml`. Change the defaults for future installations. The theme switcher updates theme fields in the live copies. OpenCode's `opencode.json` stays linked. `mcp/` and `tests/` stay in the checkout.
 
-On a machine still using the single `home/` package, back up local changes and run `stow -D -d "$PWD" -t "$HOME" home` from the old checkout **before** updating. Then run `./dot stow` with the new layout.
+On a machine still using the single `home/` package, back up local changes, including the two writable settings files, OpenCode service registration and custom themes. Run `stow -D -d "$PWD" -t "$HOME" home` from the old checkout **before** updating. After updating, move any leftover app data out of `home/.config/`, restore writable files to real directories under `~/.config/`, then run `./dot stow`. Never commit `service.json`.
 
 ### Work MCP servers
 
@@ -76,6 +76,7 @@ After changing syntax colors, run `nvim --headless -u NONE -l config/themes/scri
 ### Checks
 
 ```sh
+bash tests/stow.sh
 luajit tests/rex/config.lua
 luajit tests/rex/floating.lua
 python3 -B -m unittest discover -s tests/themes

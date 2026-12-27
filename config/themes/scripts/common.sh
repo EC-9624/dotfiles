@@ -4,6 +4,15 @@ oc="${XDG_CONFIG_HOME:-$HOME/.config}/opencode"
 lg="$HOME/.config/lazygit/config.yml"
 selection="$HOME/.config/current-theme"
 
+# These are app-owned files. An old Stow link could write back into the checkout.
+for path in "$oc" "$oc/cli.json" "$oc/themes" "${lg%/*}" "$lg" "$HOME/.config/tmux-palette"; do
+  if [[ -L "$path" ]]; then
+    printf 'theme: expected a local path, found a symlink: %s\n' "$path" >&2
+    exit 1
+  fi
+done
+umask 077
+
 apply_pi_theme() (
   local dir="$1"
   local themes="${PI_CODING_AGENT_DIR:-${HOME}/.pi/agent}/themes"
@@ -147,11 +156,9 @@ activate_live_theme() {
     # Measured RPC head start: waiting for Rex's reply makes the panes stagger.
     sleep 0.020
   fi
-  # Replace the selection atomically for Neovim's watcher. Write through
-  # cli.json instead of replacing it so OpenCode's Stow symlink survives.
-  /bin/mv -fh "$stage/next" "${HOME}/.config/current-theme"
-  cat "$stage/cli.json" > "$cli"
-  chmod 600 "$cli"
+  # Publish complete files for Neovim and OpenCode's watchers.
+  /bin/mv -fh "$stage/next" "$selection"
+  /bin/mv -f "$stage/cli.json" "$cli"
   if [[ -n "$rex_pid" ]]; then
     wait "$rex_pid"
   fi
