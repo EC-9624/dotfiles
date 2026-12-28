@@ -111,22 +111,7 @@ local function category(group)
 	end
 end
 
-function M.apply(color)
-	local colors = {}
-	for _, token in ipairs({
-		"comment",
-		"keyword",
-		"function",
-		"variable",
-		"string",
-		"number",
-		"type",
-		"operator",
-		"punctuation",
-	}) do
-		colors[token] = color("syntax." .. token)
-	end
-
+function M.apply(colors)
 	-- Include explicit language/capture overrides, not just their parent groups.
 	local groups = vim.api.nvim_get_hl(0, {})
 	for name in pairs(legacy) do
@@ -153,14 +138,15 @@ function M.apply(color)
 	end
 end
 
-function M.setup(path)
-	-- The editor presets are pinned to dark variants.
-	local color = require("0xec.theme.tokens").load(path, "dark")
+function M.setup(colors, on_colorscheme)
 	local group = vim.api.nvim_create_augroup("0xec-theme-syntax", { clear = true })
 	vim.api.nvim_create_autocmd("ColorScheme", {
 		group = group,
 		callback = function()
-			M.apply(color)
+			if on_colorscheme then
+				on_colorscheme()
+			end
+			M.apply(colors)
 		end,
 	})
 end
