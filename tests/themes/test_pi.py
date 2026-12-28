@@ -1,4 +1,4 @@
-"""Exercise Pi theme switching through the shared Rex picker helper."""
+"""Exercise Pi theme switching across dark and light presets via the Rex picker helper."""
 import json
 import os
 import subprocess
@@ -8,6 +8,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 HELPER = ROOT / "config/themes/scripts/apply-picker-theme.sh"
+
+DARK_PRESETS = ("catppuccin", "gruvbox", "opencode", "rose-pine", "tokyo-night")
+LIGHT_PRESETS = ("catppuccin-latte", "gruvbox-light", "opencode-light", "rose-pine-dawn", "tokyo-night-day")
 
 
 class PiThemeTest(unittest.TestCase):
@@ -44,11 +47,19 @@ class PiThemeTest(unittest.TestCase):
     def test_picker_preview_and_restore_use_one_watched_filename(self):
         original = self.preview("catppuccin")
         self.assertEqual(original["name"], "dotfiles-shared")
-        for name in ("gruvbox", "opencode", "rose-pine", "tokyo-night"):
+        self.assertEqual(original["appearance"], "dark")
+        for name in DARK_PRESETS[1:]:
             with self.subTest(name=name):
                 preview = self.preview(name)
                 self.assertEqual(preview["name"], original["name"])
+                self.assertEqual(preview["appearance"], "dark")
                 self.assertNotEqual(preview["colors"]["accent"], original["colors"]["accent"])
+        for name in LIGHT_PRESETS:
+            with self.subTest(name=name):
+                preview = self.preview(name)
+                self.assertEqual(preview["name"], original["name"])
+                self.assertEqual(preview["appearance"], "light")
+                self.assertNotEqual(preview["export"]["pageBg"], original["export"]["pageBg"])
         self.assertEqual(self.preview("catppuccin"), original)
         self.assertEqual(list(self.palette.parent.iterdir()), [self.palette])
 

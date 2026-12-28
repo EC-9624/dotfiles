@@ -11,6 +11,19 @@ HELPER = ROOT / "config/themes/scripts/apply-picker-theme.sh"
 AGY_TITLE = ROOT / "agents/.gemini/antigravity-cli/title.sh"
 CLAUDE_STATUSLINE = ROOT / "agents/.claude/statusline-command.sh"
 
+ALL_PRESETS = (
+    "catppuccin",
+    "catppuccin-latte",
+    "gruvbox",
+    "gruvbox-light",
+    "opencode",
+    "opencode-light",
+    "rose-pine",
+    "rose-pine-dawn",
+    "tokyo-night",
+    "tokyo-night-day",
+)
+
 
 class StatuslineThemeTest(unittest.TestCase):
     def setUp(self):
@@ -47,13 +60,13 @@ class StatuslineThemeTest(unittest.TestCase):
 
     def test_all_presets_generate_distinct_statusline_palettes(self):
         seen = {}
-        for name in ("catppuccin", "gruvbox", "opencode", "rose-pine", "tokyo-night"):
+        for name in ALL_PRESETS:
             with self.subTest(name=name):
                 content = self.preview(name)
                 self.assertIn("THEME_SURFACE_BG=$'\\033[48;2;", content)
                 self.assertIn("THEME_HEADING=$'\\033[38;2;", content)
                 seen[name] = content
-        self.assertEqual(len(set(seen.values())), 5)
+        self.assertEqual(len(set(seen.values())), len(ALL_PRESETS))
 
     def test_agy_title_outputs_single_plain_line(self):
         payload = {

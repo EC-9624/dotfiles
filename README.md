@@ -33,6 +33,7 @@ Skip the TPM clone if already installed. In tmux, press `Ctrl+Space`, then `Shif
 | `./dot theme <name>` | Switch the shared theme |
 | `./dot theme list` | List installed presets |
 | `./dot theme pick` | Preview themes in fzf |
+| `./dot theme build` | Generate per-app theme files from `palette.json` |
 
 ## Configuration
 
@@ -87,11 +88,13 @@ The sync script and its Bun dependencies live in `mcp/`. Run the isolated tests 
 
 ### Shared themes
 
-Presets and their scripts live in `config/themes/`. `~/.config/current-theme` selects the active preset. Ghostty, Yazi and Neovim read it directly. Claude Code and Pi use palettes generated when the theme changes.
+Presets and their scripts live in `config/themes/` (dark and light variants). Each preset defines a small `palette.json`, and `./dot theme build` (Python 3 stdlib) generates `opencode.json`, `pi.json`, `statusline.sh`, `lazygit.yml`, `yazi.tmTheme`, `rex.theme`, `rex/<Name>`, and `ghostty.conf`.
+
+`~/.config/current-theme` selects the active preset. Ghostty, Yazi, and Neovim read it directly; switching copies pre-built palettes for Pi and Claude Code and updates OpenCode, Rex, and LazyGit.
 
 In Rex press `Ctrl+Space`, then `Shift+T` to run `~/.config/themes/scripts/picker.py` directly. Move to preview, `Enter` to keep, `Esc` to restore. LazyGit updates on confirmation. You can also run `~/.config/themes/scripts/theme.sh <name>` without `dot`.
 
-After changing syntax colors, run `nvim --headless -u NONE -l config/themes/scripts/sync-syntax.lua` to refresh the Yazi presets.
+To add a theme or change a color, create or edit `config/themes/<name>/palette.json` and run `./dot theme build` (then `./dot stow` if you added a new preset). Neovim uses a shared palette colorscheme by default, or the optional `neovim` plugin field in `palette.json`.
 
 ### Checks
 
@@ -100,7 +103,7 @@ bash tests/stow.sh
 luajit tests/rex/config.lua
 luajit tests/rex/floating.lua
 python3 -B -m unittest discover -s tests/themes
-nvim --headless -u NONE -l config/themes/scripts/sync-syntax.lua --check
+./dot theme build --check
 bun test mcp/sync.test.ts
 ```
 
