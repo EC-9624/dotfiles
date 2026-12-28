@@ -58,7 +58,7 @@ ensure_theme() {
   fi
   [[ -L "$selection" ]] || fail "expected a symlink at $selection"
   preset="$(basename "$(readlink "$selection")")"
-  if [[ ! -f "$oc/cli.json" || ( "$preset" != opencode && ! -f "$oc/themes/dotfiles-$preset.json" ) ]] \
+  if [[ ! -f "$oc/cli.json" || ! -f "$lg" || ( "$preset" != opencode && ! -f "$oc/themes/dotfiles-$preset.json" ) ]] \
     || jq -e '.theme.name == null or .theme.name == "current"' "$oc/cli.json" >/dev/null \
     || ! yq -e '.gui.theme != null' "$lg" >/dev/null; then
     set_theme "$preset"

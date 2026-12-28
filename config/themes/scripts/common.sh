@@ -13,33 +13,28 @@ for path in "$oc" "$oc/cli.json" "$oc/themes" "${lg%/*}" "$lg" "$HOME/.config/tm
 done
 umask 077
 
-apply_pi_theme() (
-  local dir="$1"
-  local themes="${PI_CODING_AGENT_DIR:-${HOME}/.pi/agent}/themes"
-  local target="$themes/dotfiles-shared.json" tmp
-  mkdir -p "$themes" || return 1
-  tmp="$(mktemp "$themes/.dotfiles-shared.XXXXXX")" || return 1
+write_jq_theme() (
+  local target="$1" filter="$2" source="$3" tmp
+  shift 3
+  mkdir -p "${target%/*}" || return 1
+  tmp="$(mktemp "${target%/*}/.${target##*/}.XXXXXX")" || return 1
   trap 'rm -f -- "$tmp"' EXIT
-  jq -e -f "$(dirname "${BASH_SOURCE[0]}")/pi-theme.jq" "$dir/opencode.json" > "$tmp" || return 1
-  # Pi watches the directory for updates to this filename. Keep the name stable
-  # and replace the file atomically so readers never see partially written JSON.
+  jq "$@" -f "$(dirname "${BASH_SOURCE[0]}")/$filter" "$source" > "$tmp" || return 1
   if ! cmp -s "$tmp" "$target"; then
     /bin/mv -f "$tmp" "$target"
   fi
 )
 
-apply_statusline_theme() (
-  local dir="$1"
-  local config_dir="${XDG_CONFIG_HOME:-${HOME}/.config}"
-  local target="$config_dir/statusline-theme.sh" tmp
-  mkdir -p "$config_dir" || return 1
-  tmp="$(mktemp "$config_dir/.statusline-theme.XXXXXX")" || return 1
-  trap 'rm -f -- "$tmp"' EXIT
-  jq -er -f "$(dirname "${BASH_SOURCE[0]}")/statusline-theme.jq" "$dir/opencode.json" > "$tmp" || return 1
-  if ! cmp -s "$tmp" "$target"; then
-    /bin/mv -f "$tmp" "$target"
-  fi
-)
+apply_pi_theme() {
+  # Pi watches this stable filename; atomic rename prevents partial JSON reads.
+  write_jq_theme "${PI_CODING_AGENT_DIR:-${HOME}/.pi/agent}/themes/dotfiles-shared.json" \
+    pi-theme.jq "$1/opencode.json" -e
+}
+
+apply_statusline_theme() {
+  write_jq_theme "${XDG_CONFIG_HOME:-${HOME}/.config}/statusline-theme.sh" \
+    statusline-theme.jq "$1/opencode.json" -er
+}
 
 rex_theme_names() {
   defaults export com.superlogical.rex - 2>/dev/null \
