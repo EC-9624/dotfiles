@@ -13,27 +13,26 @@ for path in "$oc" "$oc/cli.json" "$oc/themes" "${lg%/*}" "$lg" "$HOME/.config/tm
 done
 umask 077
 
-write_jq_theme() (
-  local target="$1" filter="$2" source="$3" tmp
-  shift 3
+copy_if_changed() (
+  local source="$1" target="$2" tmp
+  [[ -f "$source" ]] || return 1
   mkdir -p "${target%/*}" || return 1
+  if cmp -s "$source" "$target"; then
+    return 0
+  fi
   tmp="$(mktemp "${target%/*}/.${target##*/}.XXXXXX")" || return 1
   trap 'rm -f -- "$tmp"' EXIT
-  jq "$@" -f "$(dirname "${BASH_SOURCE[0]}")/$filter" "$source" > "$tmp" || return 1
-  if ! cmp -s "$tmp" "$target"; then
-    /bin/mv -f "$tmp" "$target"
-  fi
+  cp "$source" "$tmp" || return 1
+  /bin/mv -f "$tmp" "$target"
 )
 
 apply_pi_theme() {
   # Pi watches this stable filename; atomic rename prevents partial JSON reads.
-  write_jq_theme "${PI_CODING_AGENT_DIR:-${HOME}/.pi/agent}/themes/dotfiles-shared.json" \
-    pi-theme.jq "$1/opencode.json" -e
+  copy_if_changed "$1/pi.json" "${PI_CODING_AGENT_DIR:-${HOME}/.pi/agent}/themes/dotfiles-shared.json"
 }
 
 apply_statusline_theme() {
-  write_jq_theme "${XDG_CONFIG_HOME:-${HOME}/.config}/statusline-theme.sh" \
-    statusline-theme.jq "$1/opencode.json" -er
+  copy_if_changed "$1/statusline.sh" "${XDG_CONFIG_HOME:-${HOME}/.config}/statusline-theme.sh"
 }
 
 rex_theme_names() {
@@ -77,11 +76,7 @@ apply_rex_theme() {
 }
 
 opencode_theme_name() {
-  if [[ "$1" == opencode ]]; then
-    printf 'opencode\n'
-  else
-    printf 'dotfiles-%s\n' "$1"
-  fi
+  printf 'dotfiles-%s\n' "$1"
 }
 
 install_opencode_themes() {
@@ -94,8 +89,6 @@ install_opencode_themes() {
     [[ -f "$source" ]] || continue
     preset="${source%/*}"
     preset="${preset##*/}"
-    # The default's JSON is a token source for other apps, not a custom TUI theme.
-    [[ "$preset" != opencode ]] || continue
     target="${output_dir}/dotfiles-${preset}.json"
     if ! cmp -s "$source" "$target"; then
       cp "$source" "$target"

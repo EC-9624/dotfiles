@@ -1,0 +1,55 @@
+{
+  "name": "Rose Pine Dawn",
+  "mode": "light",
+  "neovim": {
+    "plugin": "rose-pine",
+    "variant": "dawn"
+  },
+  "colors": {
+    "bg": "#faf4ed",
+    "surface": "#fffaf3",
+    "overlay": "#f2e9e1",
+    "selection": "#ccbabf",
+    "border": "#dfdad9",
+    "muted": "#9893a5",
+    "subtle": "#797593",
+    "fg": "#575279",
+    "red": "#b4637a",
+    "orange": "#ea9d34",
+    "yellow": "#ea9d34",
+    "green": "#286983",
+    "cyan": "#56949f",
+    "blue": "#31748f",
+    "purple": "#907aa9",
+    "accent": "#d7827e"
+  },
+  "roles": {
+    "accent": "accent",
+    "interactive": "blue",
+    "error": "red",
+    "warning": "yellow",
+    "success": "green",
+    "info": "cyan",
+    "heading": "purple",
+    "comment": "muted",
+    "string": "yellow",
+    "number": "purple",
+    "variable": "fg",
+    "keyword": "green",
+    "function": "accent",
+    "type": "cyan",
+    "operator": "subtle",
+    "punctuation": "subtle"
+  },
+  "ansi": {
+    "4": "cyan",
+    "6": "accent",
+    "9": "red",
+    "10": "green",
+    "11": "yellow",
+    "12": "cyan",
+    "13": "purple",
+    "14": "accent",
+    "selection_bg": "border"
+  }
+}

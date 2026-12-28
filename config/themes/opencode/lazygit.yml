@@ -1,10 +1,23 @@
-activeBorderColor: ["#fab283", bold]
-inactiveBorderColor: ["#808080"]
-searchingActiveBorderColor: ["#9d7cd8", bold]
-optionsTextColor: ["#5c9cf5"]
-selectedLineBgColor: ["#1e1e1e"]
-selectedRangeBgColor: ["#4c4c4c"]
-cherryPickedCommitBgColor: ["#7fd88f"]
-cherryPickedCommitFgColor: ["#0a0a0a"]
-unstagedChangesColor: ["#e06c75"]
-defaultFgColor: ["#eeeeee"]
+# Generated from palette.json by scripts/build.py.
+activeBorderColor:
+  - "#fab283"
+  - bold
+inactiveBorderColor:
+  - "#808080"
+searchingActiveBorderColor:
+  - "#f5a742"
+  - bold
+optionsTextColor:
+  - "#9d7cd8"
+selectedLineBgColor:
+  - "#141414"
+selectedRangeBgColor:
+  - "#1e1e1e"
+cherryPickedCommitBgColor:
+  - "#fab283"
+cherryPickedCommitFgColor:
+  - "#0a0a0a"
+unstagedChangesColor:
+  - "#e06c75"
+defaultFgColor:
+  - "#eeeeee"

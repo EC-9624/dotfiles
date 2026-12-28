@@ -1,0 +1,60 @@
+{
+  "name": "Gruvbox Light",
+  "mode": "light",
+  "neovim": {
+    "plugin": "gruvbox"
+  },
+  "colors": {
+    "bg": "#fbf1c7",
+    "surface": "#ebdbb2",
+    "overlay": "#d5c4a1",
+    "selection": "#bdae93",
+    "border": "#bdae93",
+    "muted": "#7c6f64",
+    "subtle": "#504945",
+    "fg": "#3c3836",
+    "red": "#9d0006",
+    "orange": "#af3a03",
+    "yellow": "#b57614",
+    "green": "#79740e",
+    "cyan": "#427b58",
+    "blue": "#076678",
+    "purple": "#8f3f71",
+    "accent": "#427b58"
+  },
+  "roles": {
+    "accent": "accent",
+    "interactive": "blue",
+    "error": "red",
+    "warning": "orange",
+    "success": "green",
+    "info": "yellow",
+    "heading": "blue",
+    "comment": "muted",
+    "string": "yellow",
+    "number": "purple",
+    "variable": "blue",
+    "keyword": "red",
+    "function": "green",
+    "type": "cyan",
+    "operator": "orange",
+    "punctuation": "fg"
+  },
+  "ansi": {
+    "0": "bg",
+    "1": "#cc241d",
+    "2": "#98971a",
+    "3": "#d79921",
+    "4": "#458588",
+    "5": "#b16286",
+    "6": "#689d6a",
+    "7": "muted",
+    "8": "#928374",
+    "9": "red",
+    "10": "green",
+    "11": "yellow",
+    "12": "blue",
+    "13": "purple",
+    "14": "cyan"
+  }
+}

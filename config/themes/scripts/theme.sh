@@ -26,7 +26,7 @@ set_theme() (
   [[ -f "$dir/opencode.json" ]] || fail "unknown preset: $name"
   jq -e 'type == "object"' "$dir/opencode.json" >/dev/null || fail "invalid $dir/opencode.json"
   [[ ! -e "$selection" || -L "$selection" ]] || fail "expected a symlink at $selection"
-  if [[ "$name" != opencode && ! -f "$oc/themes/dotfiles-$name.json" ]]; then
+  if [[ ! -f "$oc/themes/dotfiles-$name.json" ]]; then
     new_theme=true
   fi
 
@@ -58,7 +58,7 @@ ensure_theme() {
   fi
   [[ -L "$selection" ]] || fail "expected a symlink at $selection"
   preset="$(basename "$(readlink "$selection")")"
-  if [[ ! -f "$oc/cli.json" || ! -f "$lg" || ( "$preset" != opencode && ! -f "$oc/themes/dotfiles-$preset.json" ) ]] \
+  if [[ ! -f "$oc/cli.json" || ! -f "$lg" || ! -f "$oc/themes/dotfiles-$preset.json" ]] \
     || jq -e '.theme.name == null or .theme.name == "current"' "$oc/cli.json" >/dev/null \
     || ! yq -e '.gui.theme != null' "$lg" >/dev/null; then
     set_theme "$preset"
@@ -69,10 +69,11 @@ ensure_theme() {
   fi
 }
 
-[[ $# == 1 ]] || fail "expected <name>, list or pick"
-case "$1" in
-  list) list_themes ;;
-  pick) exec "$scripts/picker.py" ;;
-  --ensure) ensure_theme ;;
-  *) set_theme "$1" ;;
+case "${1:-}" in
+  list) [[ $# == 1 ]] || fail "list takes no arguments"; list_themes ;;
+  pick) [[ $# == 1 ]] || fail "pick takes no arguments"; exec "$scripts/picker.py" ;;
+  build) shift; exec python3 -B "$scripts/build.py" "$@" ;;
+  --ensure) [[ $# == 1 ]] || fail "--ensure takes no arguments"; ensure_theme ;;
+  "") fail "expected <name>, list, pick or build" ;;
+  *) [[ $# == 1 ]] || fail "expected <name>, list, pick or build"; set_theme "$1" ;;
 esac

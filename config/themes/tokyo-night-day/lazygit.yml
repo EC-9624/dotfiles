@@ -1,0 +1,23 @@
+# Generated from palette.json by scripts/build.py.
+activeBorderColor:
+  - "#2e7de9"
+  - bold
+inactiveBorderColor:
+  - "#8990a3"
+searchingActiveBorderColor:
+  - "#b15c00"
+  - bold
+optionsTextColor:
+  - "#9854f1"
+selectedLineBgColor:
+  - "#d5d6db"
+selectedRangeBgColor:
+  - "#c8c9ce"
+cherryPickedCommitBgColor:
+  - "#2e7de9"
+cherryPickedCommitFgColor:
+  - "#e1e2e7"
+unstagedChangesColor:
+  - "#f52a65"
+defaultFgColor:
+  - "#3760bf"

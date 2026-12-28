@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- Generated from opencode.json (dark) by scripts/sync-syntax.lua. -->
+<!-- Generated from palette.json by scripts/build.py. -->
 <plist version="1.0">
 <dict>
 	<key>name</key><string>Rose Pine</string>
@@ -112,7 +112,7 @@
 			<key>name</key><string>markdown.code</string>
 			<key>scope</key><string>markup.raw.inline</string>
 			<key>settings</key><dict>
-				<key>foreground</key><string>#31748f</string>
+				<key>foreground</key><string>#f6c177</string>
 				<key>fontStyle</key><string></string>
 			</dict>
 		</dict>

@@ -1,3 +1,4 @@
+# Generated from palette.json by scripts/build.py.
 activeBorderColor:
   - "#9ccfd8"
   - bold

@@ -1,0 +1,53 @@
+{
+  "name": "Catppuccin Macchiato",
+  "mode": "dark",
+  "neovim": {
+    "plugin": "catppuccin",
+    "variant": "macchiato"
+  },
+  "colors": {
+    "bg": "#24273a",
+    "surface": "#1e2030",
+    "overlay": "#181926",
+    "selection": "#52556a",
+    "border": "#363a4f",
+    "muted": "#939ab7",
+    "subtle": "#a5adcb",
+    "fg": "#cad3f5",
+    "red": "#ed8796",
+    "orange": "#f5a97f",
+    "yellow": "#eed49f",
+    "green": "#a6da95",
+    "cyan": "#8bd5ca",
+    "blue": "#8aadf4",
+    "purple": "#c6a0f6",
+    "accent": "#f5bde6"
+  },
+  "roles": {
+    "accent": "accent",
+    "interactive": "blue",
+    "error": "red",
+    "warning": "yellow",
+    "success": "green",
+    "info": "cyan",
+    "heading": "purple",
+    "comment": "muted",
+    "string": "green",
+    "number": "orange",
+    "variable": "red",
+    "keyword": "purple",
+    "function": "blue",
+    "type": "yellow",
+    "operator": "#91d7e3",
+    "punctuation": "fg"
+  },
+  "ansi": {
+    "0": "#494d64",
+    "5": "accent",
+    "7": "#b8c0e0",
+    "8": "#5b6078",
+    "15": "subtle",
+    "cursor": "#f4dbd6",
+    "selection_bg": "#494d64"
+  }
+}

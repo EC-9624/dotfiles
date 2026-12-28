@@ -73,7 +73,7 @@ doctor() {
     "$HOME"/.gemini/antigravity-cli/{settings.json,title.sh}
     "$HOME"/.gemini/config/{config,mcp_config}.json
     "$HOME"/.config/{codemode-mcp-gateway/config.json,lazygit/config.yml,current-theme/opencode.json}
-    "$HOME"/.config/themes/scripts/{theme.sh,picker.py}
+    "$HOME"/.config/themes/scripts/{theme.sh,picker.py,build.py}
     "$opencode/cli.json"
     "$HOME"/.local/bin/{gw,codex-gateway-headers}
     "$root/mcp/node_modules/mcp-remote/dist/proxy.js"
@@ -108,7 +108,7 @@ Usage: ./dot <command>
   init                         Install packages, bootstrap tools and deploy
   stow                         Refresh links, defaults and current theme
   doctor                       Check dependencies, paths and Stow conflicts
-  theme <name|list|pick>       Switch, list or preview themes
+  theme <name|list|pick|build> Switch, list, preview or build themes
   mcp <list|diff|sync|doctor>  Manage work MCP servers
 EOF
 }

@@ -1,0 +1,53 @@
+{
+  "name": "Catppuccin Latte",
+  "mode": "light",
+  "neovim": {
+    "plugin": "catppuccin",
+    "variant": "latte"
+  },
+  "colors": {
+    "bg": "#eff1f5",
+    "surface": "#e6e9ef",
+    "overlay": "#dce0e8",
+    "selection": "#bcc0cc",
+    "border": "#ccd0da",
+    "muted": "#8c8fa1",
+    "subtle": "#6c6f85",
+    "fg": "#4c4f69",
+    "red": "#d20f39",
+    "orange": "#fe640b",
+    "yellow": "#df8e1d",
+    "green": "#40a02b",
+    "cyan": "#179299",
+    "blue": "#1e66f5",
+    "purple": "#8839ef",
+    "accent": "#ea76cb"
+  },
+  "roles": {
+    "accent": "accent",
+    "interactive": "blue",
+    "error": "red",
+    "warning": "yellow",
+    "success": "green",
+    "info": "cyan",
+    "heading": "purple",
+    "comment": "muted",
+    "string": "green",
+    "number": "orange",
+    "variable": "red",
+    "keyword": "purple",
+    "function": "blue",
+    "type": "yellow",
+    "operator": "#04a5e5",
+    "punctuation": "fg"
+  },
+  "ansi": {
+    "0": "selection",
+    "5": "accent",
+    "7": "#5c5f77",
+    "8": "#acb0be",
+    "15": "subtle",
+    "cursor": "#dc8a78",
+    "selection_bg": "selection"
+  }
+}

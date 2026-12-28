@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- Generated from opencode.json (dark) by scripts/sync-syntax.lua. -->
+<!-- Generated from palette.json by scripts/build.py. -->
 <plist version="1.0">
 <dict>
 	<key>name</key><string>OpenCode</string>
@@ -96,7 +96,7 @@
 			<key>name</key><string>markdown.strong</string>
 			<key>scope</key><string>markup.bold</string>
 			<key>settings</key><dict>
-				<key>foreground</key><string>#f5a742</string>
+				<key>foreground</key><string>#e06c75</string>
 				<key>fontStyle</key><string>bold</string>
 			</dict>
 		</dict>
@@ -104,7 +104,7 @@
 			<key>name</key><string>markdown.emphasis</string>
 			<key>scope</key><string>markup.italic</string>
 			<key>settings</key><dict>
-				<key>foreground</key><string>#e5c07b</string>
+				<key>foreground</key><string>#f5a742</string>
 				<key>fontStyle</key><string>italic</string>
 			</dict>
 		</dict>
@@ -136,7 +136,7 @@
 			<key>name</key><string>markdown.linkText</string>
 			<key>scope</key><string>string.other.link.title, string.other.link.description</string>
 			<key>settings</key><dict>
-				<key>foreground</key><string>#56b6c2</string>
+				<key>foreground</key><string>#9d7cd8</string>
 				<key>fontStyle</key><string></string>
 			</dict>
 		</dict>
@@ -144,7 +144,7 @@
 			<key>name</key><string>markdown.blockQuote</string>
 			<key>scope</key><string>markup.quote</string>
 			<key>settings</key><dict>
-				<key>foreground</key><string>#e5c07b</string>
+				<key>foreground</key><string>#808080</string>
 				<key>fontStyle</key><string>italic</string>
 			</dict>
 		</dict>
@@ -160,7 +160,7 @@
 			<key>name</key><string>markdown.listEnumeration</string>
 			<key>scope</key><string>markup.list.numbered</string>
 			<key>settings</key><dict>
-				<key>foreground</key><string>#56b6c2</string>
+				<key>foreground</key><string>#9d7cd8</string>
 				<key>fontStyle</key><string></string>
 			</dict>
 		</dict>

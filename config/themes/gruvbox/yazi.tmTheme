@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- Generated from opencode.json (dark) by scripts/sync-syntax.lua. -->
+<!-- Generated from palette.json by scripts/build.py. -->
 <plist version="1.0">
 <dict>
-	<key>name</key><string>Gruvbox</string>
+	<key>name</key><string>Gruvbox Dark</string>
 	<key>settings</key>
 	<array>
 		<dict><key>settings</key><dict>
@@ -96,7 +96,7 @@
 			<key>name</key><string>markdown.strong</string>
 			<key>scope</key><string>markup.bold</string>
 			<key>settings</key><dict>
-				<key>foreground</key><string>#fe8019</string>
+				<key>foreground</key><string>#fb4934</string>
 				<key>fontStyle</key><string>bold</string>
 			</dict>
 		</dict>
@@ -104,7 +104,7 @@
 			<key>name</key><string>markdown.emphasis</string>
 			<key>scope</key><string>markup.italic</string>
 			<key>settings</key><dict>
-				<key>foreground</key><string>#d3869b</string>
+				<key>foreground</key><string>#fe8019</string>
 				<key>fontStyle</key><string>italic</string>
 			</dict>
 		</dict>
@@ -128,7 +128,7 @@
 			<key>name</key><string>markdown.link</string>
 			<key>scope</key><string>markup.underline.link</string>
 			<key>settings</key><dict>
-				<key>foreground</key><string>#8ec07c</string>
+				<key>foreground</key><string>#83a598</string>
 				<key>fontStyle</key><string>underline</string>
 			</dict>
 		</dict>
@@ -136,7 +136,7 @@
 			<key>name</key><string>markdown.linkText</string>
 			<key>scope</key><string>string.other.link.title, string.other.link.description</string>
 			<key>settings</key><dict>
-				<key>foreground</key><string>#b8bb26</string>
+				<key>foreground</key><string>#8ec07c</string>
 				<key>fontStyle</key><string></string>
 			</dict>
 		</dict>

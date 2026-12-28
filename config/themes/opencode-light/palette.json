@@ -1,0 +1,50 @@
+{
+  "name": "OpenCode Light",
+  "mode": "light",
+  "transparent": false,
+  "colors": {
+    "bg": "#ffffff",
+    "surface": "#fafafa",
+    "overlay": "#f5f5f5",
+    "selection": "#bebebe",
+    "border": "#b8b8b8",
+    "muted": "#8a8a8a",
+    "subtle": "#4e4e4e",
+    "fg": "#1a1a1a",
+    "red": "#d1383d",
+    "orange": "#d68c27",
+    "yellow": "#b0851f",
+    "green": "#3d9a57",
+    "cyan": "#318795",
+    "blue": "#3b7dd8",
+    "purple": "#7c5cbf",
+    "accent": "#d68c27"
+  },
+  "roles": {
+    "accent": "orange",
+    "interactive": "blue",
+    "error": "red",
+    "warning": "orange",
+    "success": "green",
+    "info": "cyan",
+    "heading": "orange",
+    "comment": "muted",
+    "string": "green",
+    "number": "orange",
+    "variable": "red",
+    "keyword": "orange",
+    "function": "blue",
+    "type": "yellow",
+    "operator": "cyan",
+    "punctuation": "fg"
+  },
+  "diff": {
+    "added": "#1e725c",
+    "removed": "#c53b53"
+  },
+  "ansi": {
+    "0": "overlay",
+    "15": "#000000",
+    "cursor": "blue"
+  }
+}

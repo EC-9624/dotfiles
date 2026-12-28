@@ -1,0 +1,54 @@
+{
+  "name": "TokyoNight Day",
+  "mode": "light",
+  "neovim": {
+    "plugin": "tokyonight",
+    "variant": "day"
+  },
+  "colors": {
+    "bg": "#e1e2e7",
+    "surface": "#d5d6db",
+    "overlay": "#c8c9ce",
+    "selection": "#a8acb8",
+    "border": "#737a8c",
+    "muted": "#8990a3",
+    "subtle": "#6172b0",
+    "fg": "#3760bf",
+    "red": "#f52a65",
+    "orange": "#b15c00",
+    "yellow": "#8c6c3e",
+    "green": "#587539",
+    "cyan": "#007197",
+    "blue": "#2e7de9",
+    "purple": "#9854f1",
+    "accent": "#b15c00"
+  },
+  "roles": {
+    "accent": "accent",
+    "interactive": "blue",
+    "error": "red",
+    "warning": "orange",
+    "success": "green",
+    "info": "blue",
+    "heading": "purple",
+    "comment": "muted",
+    "string": "green",
+    "number": "orange",
+    "variable": "red",
+    "keyword": "purple",
+    "function": "blue",
+    "type": "yellow",
+    "operator": "cyan",
+    "punctuation": "fg"
+  },
+  "diff": {
+    "added": "#1e725c",
+    "removed": "#c53b53"
+  },
+  "ansi": {
+    "0": "#e9e9ed",
+    "7": "subtle",
+    "8": "#a1a6c5",
+    "selection_bg": "#99a7df"
+  }
+}
