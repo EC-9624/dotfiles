@@ -12,10 +12,10 @@ cd ~/Code/dotfiles
 ./dot init
 brew install --cask ghostty font-jetbrains-mono-nerd-font
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm # optional (Ctrl+Space, Shift+I in tmux)
-dot doctor
+./dot doctor
 ```
 
-`./dot init` installs `Brewfile`, Bun, `mcp/` deps, OpenCode, Oh My Zsh, and runs Stow (placing `dot` on `PATH` at `~/.local/bin/dot`). Install Codex, Claude Code, Pi, Antigravity, and Rex separately.
+`./dot init` installs `Brewfile`, Bun, `mcp/` deps, OpenCode, Oh My Zsh, and runs Stow (putting `dot` on `PATH` at `~/.local/bin/dot` in new shells). Install Codex, Claude Code, Pi, Antigravity, and Rex separately.
 
 ## Commands
 
