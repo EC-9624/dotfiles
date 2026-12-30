@@ -77,7 +77,7 @@ doctor() {
     "$HOME"/.config/{lazygit/config.yml,current-theme/opencode.json}
     "$HOME"/.config/themes/scripts/{theme.sh,picker.py,build.py}
     "$opencode/cli.json"
-    "$HOME"/.local/bin/{agy-codemode,mcp-headers}
+    "$HOME"/.local/bin/{dot,agy-codemode,mcp-headers}
     "$root/mcp/node_modules/mcp-remote/dist/proxy.js"
     /opt/homebrew/opt/fzf/shell/key-bindings.zsh
     /opt/homebrew/opt/fzf-tab/share/fzf-tab/fzf-tab.zsh
