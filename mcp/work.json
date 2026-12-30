@@ -1,6 +1,5 @@
 {
   "projects": [
-    "Code/patrol",
     "Code/prtimes-dev-docker/prtimes-frontend/src",
     "Code/prtimes-dev-docker/web/prtimes-source"
   ],
@@ -15,14 +14,14 @@
     },
     "newrelic": {
       "url": "https://mcp.newrelic.com/mcp/",
-      "headers": { "api-key": "NEW_RELIC_API_KEY" },
+      "headers": {"api-key": "NEW_RELIC_API_KEY"},
       "description": "Query New Relic telemetry and investigate application performance.",
-      "pi": { "name": "newrelic-api-key" }
+      "pi": {"name": "newrelic-api-key"}
     },
     "atlassian": {
       "url": "https://mcp.atlassian.com/v2/mcp",
       "description": "Search and work with Atlassian Jira and Confluence content.",
-      "pi": { "url": "https://mcp.atlassian.com/v1/mcp/authv2" }
+      "pi": {"url": "https://mcp.atlassian.com/v1/mcp/authv2"}
     },
     "metabase": {
       "url": "https://metabase.prtimes-tools.jp/api/metabase-mcp",
