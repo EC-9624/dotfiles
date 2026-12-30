@@ -1,6 +1,6 @@
 # Global tool versions managed by mise across macOS, Linux, and Windows/WSL.
 [tools]
-node = "24"
+node = "lts"
 bun = "latest"
 neovim = "latest"
 ripgrep = "latest"
