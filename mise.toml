@@ -29,6 +29,7 @@ zig = "latest"
 tree-sitter = "latest"
 "npm:prettier" = "latest"
 "npm:@fsouza/prettierd" = "latest"
+"npm:defuddle" = "latest"
 
 [bootstrap.packages]
 git = "latest"

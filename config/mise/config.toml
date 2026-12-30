@@ -1,4 +1,7 @@
 # Global tool versions managed by mise across macOS, Linux, and Windows/WSL.
+[settings]
+idiomatic_version_file_enable_tools = ["node"]
+
 [tools]
 node = "lts"
 bun = "latest"
@@ -21,3 +24,4 @@ zig = "latest"
 tree-sitter = "latest"
 "npm:prettier" = "latest"
 "npm:@fsouza/prettierd" = "latest"
+"npm:defuddle" = "latest"
