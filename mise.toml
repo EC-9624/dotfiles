@@ -8,7 +8,7 @@ dotfiles.relative_symlinks = true
 # Mirror global tools here so `mise bootstrap` installs them in the same run
 # before ~/.config/mise/config.toml is reloaded on a brand-new machine.
 [tools]
-node = "24"
+node = "lastest"
 bun = "latest"
 neovim = "latest"
 ripgrep = "latest"
