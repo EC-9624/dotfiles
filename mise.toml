@@ -1,0 +1,142 @@
+# Machine bootstrap, dotfiles, and tasks managed by mise-en-place.
+# Run `mise trust && mise bootstrap` on a new machine, or `dot apply` to sync dotfiles.
+
+[settings]
+dotfiles.root = "."
+dotfiles.relative_symlinks = true
+
+# Mirror global tools here so `mise bootstrap` installs them in the same run
+# before ~/.config/mise/config.toml is reloaded on a brand-new machine.
+[tools]
+node = "24"
+bun = "latest"
+neovim = "latest"
+ripgrep = "latest"
+fd = "latest"
+bat = "latest"
+eza = "latest"
+fzf = "latest"
+starship = "latest"
+zoxide = "latest"
+jq = "latest"
+yq = "latest"
+lazygit = "latest"
+yazi = "latest"
+delta = "latest"
+ast-grep = "latest"
+stylua = "latest"
+zig = "latest"
+tree-sitter = "latest"
+"npm:prettier" = "latest"
+"npm:@fsouza/prettierd" = "latest"
+
+[bootstrap.packages]
+git = "latest"
+"brew:btop" = { os = "macos" }
+"brew:tmux" = { os = "macos" }
+"brew:luajit" = { os = "macos" }
+"brew:fzf-tab" = { os = "macos" }
+"brew:zsh-autosuggestions" = { os = "macos" }
+"brew:zsh-completions" = { os = "macos" }
+"brew:zsh-syntax-highlighting" = { os = "macos" }
+"brew-cask:ghostty" = { os = "macos", adopt = true }
+"brew-cask:font-jetbrains-mono-nerd-font" = { os = ["macos", "linux"] }
+"apt:btop" = { os = "linux" }
+"apt:zsh" = { os = "linux" }
+"apt:tmux" = { os = "linux" }
+"apt:luajit" = { os = "linux" }
+"apt:zsh-autosuggestions" = { os = "linux" }
+"apt:zsh-syntax-highlighting" = { os = "linux" }
+
+[dotfile_groups.home]
+root = "home"
+target = "~"
+mode = "symlink-each"
+exclude = [".DS_Store"]
+
+[dotfile_groups.config]
+root = "config"
+target = "{{ xdg_config_home }}"
+mode = "symlink-each"
+exclude = [
+  ".DS_Store",
+  ".git",
+  "node_modules",
+  "__pycache__",
+  "tmux/plugins",
+  "opencode/cli.json",
+  "opencode/service.json",
+  "opencode/state",
+  "opencode/themes",
+  "zed/extensions/blood/target",
+  "zed/extensions/blood/grammars",
+  "zed/extensions/blood/extension.wasm",
+]
+
+[dotfile_groups.agents]
+root = "agents"
+target = "~"
+mode = "symlink-each"
+exclude = [
+  ".DS_Store",
+  ".agents/skills/synced",
+  ".codex/config.toml",
+  ".claude/settings.json",
+  ".pi/agent/settings.json",
+  ".gemini/config/plugins/codemode/mcp_config.json.tera",
+]
+
+[dotfile_groups.bin]
+root = "bin"
+target = "~/.local/bin"
+mode = "symlink-each"
+exclude = [".DS_Store"]
+
+[dotfiles]
+# Key-level merges for apps that rewrite their own config files at runtime.
+"~/.codex/config.toml/shared" = { source = "agents/.codex/config.toml", merge = true, template = "tera", permissions = "0600" }
+"~/.claude/settings.json/shared" = { source = "agents/.claude/settings.json", merge = true, permissions = "0600" }
+"~/.pi/agent/settings.json/shared" = { source = "agents/.pi/agent/settings.json", merge = true, permissions = "0600" }
+
+# Rendered templates (portable across usernames and OSes).
+"~/.gemini/config/plugins/codemode/mcp_config.json" = { source = "agents/.gemini/config/plugins/codemode/mcp_config.json.tera", mode = "template" }
+
+# Seed-once writable defaults (left untouched once created).
+"~/.gemini/antigravity-cli/settings.json" = { source = "defaults/agy/antigravity-cli/settings.json", mode = "copy", permissions = "0600", create_if_missing = true }
+"~/.gemini/config/config.json" = { source = "defaults/agy/config/config.json", mode = "copy", permissions = "0600", create_if_missing = true }
+"~/.gemini/config/mcp_config.json" = { source = "defaults/agy/config/mcp_config.json", mode = "copy", permissions = "0600", create_if_missing = true }
+"~/.config/opencode/cli.json" = { source = "defaults/opencode/cli.json", mode = "copy", permissions = "0600", create_if_missing = true }
+"~/.config/lazygit/config.yml" = { source = "defaults/lazygit/config.yml", mode = "copy", permissions = "0600", create_if_missing = true }
+
+[tasks.bootstrap]
+description = "Post-bootstrap setup: mcp deps, Oh My Zsh, TPM, OpenCode, and shared theme"
+run = """
+#!/usr/bin/env bash
+set -euo pipefail
+bun install --cwd mcp --frozen-lockfile --ignore-scripts
+mkdir -p "$HOME/.bun"
+SHELL=/bin/zsh bun completions > "$HOME/.bun/_bun" || true
+if [[ "$(uname -s)" != MINGW* && "$(uname -s)" != MSYS* ]]; then
+  [[ -d "$HOME/.oh-my-zsh/.git" ]] || git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git "$HOME/.oh-my-zsh"
+  [[ -d "$HOME/.tmux/plugins/tpm/.git" ]] || git clone --depth=1 https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
+  if ! command -v opencode >/dev/null 2>&1 && [[ ! -x "$HOME/.opencode/bin/opencode" ]]; then
+    curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path
+  fi
+fi
+./config/themes/scripts/theme.sh --ensure
+"""
+
+[tasks.apply]
+description = "Apply dotfiles and ensure shared theme"
+run = [
+  "mise dot apply",
+  "./config/themes/scripts/theme.sh --ensure",
+]
+
+[tasks.test]
+description = "Run all repository test suites and theme checks"
+run = "./dot test"
+
+[tasks.doctor]
+description = "Check mise, tools, dotfiles status, and paths"
+run = "./dot doctor"

@@ -1,4 +1,5 @@
-# Stow-managed Codex config. Keep credentials out of this file.
+# Shared Codex settings merged into ~/.codex/config.toml via `mise dot apply`.
+# Machine-specific keys (plugins, marketplaces, hooks.state, notify, node_repl) stay local.
 model = "gpt-6.3-astra"
 model_reasoning_effort = "high"
 model_reasoning_summary = "detailed"
@@ -7,48 +8,15 @@ show_raw_agent_reasoning = true
 service_tier = "default"
 plan_mode_reasoning_effort = "xhigh"
 
-notify = ["/Users/eakudompong.chanoknan/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
-
 [tui]
 status_line = ["model-with-reasoning", "context-remaining", "project-name", "git-branch"]
 theme = "gruvbox-dark"
 status_line_use_colors = true
-screen_reader_detection_done = true
 terminal_title = ["activity", "thread-name", "project-name"]
 agents_overview_grouping = "project"
 
-[tui.model_availability_nux]
-"gpt-6.1-sol" = 4
-
 [mcp_servers.openaiDeveloperDocs]
 url = "https://developers.openai.com/mcp"
-
-[mcp_servers.node_repl]
-args = []
-command = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl"
-env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY", "CODEX_APP_RUNTIME_CLI_PATH"]
-startup_timeout_sec = 120
-
-[mcp_servers.node_repl.env]
-NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
-NODE_REPL_NODE_MODULE_DIRS = "/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules"
-NODE_REPL_NODE_PATH = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node"
-NODE_REPL_TRUSTED_CODE_PATHS = "/Users/eakudompong.chanoknan/.codex:/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules"
-CODEX_HOME = "/Users/eakudompong.chanoknan/.codex"
-BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab,mcpapps"
-BROWSER_USE_TINYSKY_ENABLED = "1"
-NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
-NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
-NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
-BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.1215.41732"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/eakudompong.chanoknan/.codex/plugins/cache/openai-bundled/browser/26.1215.41732/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
-SKY_CUA_SERVICE_PATH = "/Users/eakudompong.chanoknan/.codex/computer-use/Codex Computer Use.app"
-CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
-NODE_REPL_LAZY_TRUSTED_WORKER = "0"
-SKY_ENABLE_AUDIO = "1"
-NODE_REPL_ENABLE_AUDIO = "1"
-SKY_AUDIO_MODEL_ALLOWLIST = '["gpt-6.3-astra"]'
 
 [features]
 terminal_resize_reflow = true
@@ -72,7 +40,6 @@ keepRemoteControlAwakeWhilePluggedIn = true
 dock-icon-preference = "codex-system"
 browser-show-full-url = true
 reduced-motion-preference = "system"
-migratedFollowUpQueueToSteer = true
 
 [desktop.appearanceLightChromeTheme]
 accent = "#458588"
@@ -108,73 +75,14 @@ diffAdded = "#9ccfd8"
 diffRemoved = "#908caa"
 skill = "#c4a7e7"
 
-[projects."/Users/eakudompong.chanoknan/Code/personal/mcm"]
+[projects."{{ env.HOME }}/Code/dotfiles"]
 trust_level = "trusted"
 
-[projects."/Users/eakudompong.chanoknan/Code/patrol"]
+[projects."{{ env.HOME }}/Code/patrol"]
 trust_level = "trusted"
 
-[projects."/Users/eakudompong.chanoknan/Code/prtimes-dev-docker/prtimes-frontend/src"]
+[projects."{{ env.HOME }}/Code/prtimes-dev-docker/prtimes-frontend/src"]
 trust_level = "trusted"
 
-[projects."/Users/eakudompong.chanoknan/Code/prtimes-dev-docker/web/prtimes-source"]
+[projects."{{ env.HOME }}/Code/prtimes-dev-docker/web/prtimes-source"]
 trust_level = "trusted"
-
-[projects."/Users/eakudompong.chanoknan/Code/dotfiles"]
-trust_level = "trusted"
-
-[projects."/Users/eakudompong.chanoknan/Code/personal/codemode-mcp-gateway"]
-trust_level = "trusted"
-
-[[skills.config]]
-path = "/Users/eakudompong.chanoknan/.codex/skills/hatch-pet/SKILL.md"
-enabled = false
-
-[marketplaces.openai-bundled]
-source_type = "local"
-source = "/Users/eakudompong.chanoknan/.codex/.tmp/bundled-marketplaces/openai-bundled"
-
-[marketplaces.openai-primary-runtime]
-source_type = "local"
-source = "/Users/eakudompong.chanoknan/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
-
-[plugins."browser@openai-bundled"]
-enabled = true
-
-[plugins."unified-computer-use@openai-bundled"]
-enabled = true
-
-[plugins."computer-use@openai-bundled"]
-enabled = true
-
-[plugins."visualize@openai-bundled"]
-enabled = true
-
-[plugins."documents@openai-primary-runtime"]
-enabled = true
-
-[plugins."pdf@openai-primary-runtime"]
-enabled = true
-
-[plugins."spreadsheets@openai-primary-runtime"]
-enabled = true
-
-[plugins."presentations@openai-primary-runtime"]
-enabled = true
-
-[plugins."template-creator@openai-primary-runtime"]
-enabled = true
-
-[plugins."codex-app-tools@openai-bundled"]
-enabled = true
-
-[plugins."plan@openai-bundled"]
-enabled = true
-
-[apps.connector_openai_chatgpt_pets]
-enabled = false
-
-[hooks.state]
-
-[hooks.state."/Users/eakudompong.chanoknan/.codex/hooks.json:session_start:0:0"]
-trusted_hash = "sha256:7ac16f27c7b29bec5952047d0a2193dc7595d731faca5a12c3c476194bd2d532"

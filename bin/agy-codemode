@@ -7,8 +7,9 @@ while [[ -L "$source" ]]; do
   [[ "$source" != /* ]] && source="$dir/$source"
 done
 root="$(cd -P "$(dirname "$source")/.." && pwd)"
-for dir in "$HOME/.local/bin" "$HOME/.bun/bin" /opt/homebrew/bin /opt/homebrew/sbin /usr/local/bin; do
+for dir in "$HOME/.local/bin" "${MISE_DATA_DIR:-$HOME/.local/share/mise}/shims" "$HOME/.bun/bin" /opt/homebrew/bin /opt/homebrew/sbin /home/linuxbrew/.linuxbrew/bin /usr/local/bin; do
   [[ -d "$dir" && ":$PATH:" != *":$dir:"* ]] && PATH="$PATH:$dir"
 done
 export PATH
-exec "$HOME/.bun/bin/bun" --no-env-file "$root/mcp/codemode/cli.ts" "$@"
+bun_bin="$(command -v bun || echo "$HOME/.bun/bin/bun")"
+exec "$bun_bin" --no-env-file "$root/mcp/codemode/cli.ts" "$@"

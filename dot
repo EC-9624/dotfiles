@@ -4,89 +4,52 @@ set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 theme="$root/config/themes/scripts/theme.sh"
 opencode="${XDG_CONFIG_HOME:-$HOME/.config}/opencode"
-export PATH="$HOME/.opencode/bin:$HOME/.local/bin:$HOME/.bun/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/local/sbin:$PATH"
+export PATH="$HOME/.opencode/bin:$HOME/.local/bin:${MISE_DATA_DIR:-$HOME/.local/share/mise}/shims:$HOME/.bun/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/home/linuxbrew/.linuxbrew/bin:/usr/local/bin:/usr/local/sbin:$PATH"
 
 fail() {
   printf 'dot: %s\n' "$1" >&2
   exit 1
 }
 
+ensure_mise() {
+  if ! command -v mise >/dev/null 2>&1; then
+    curl -fsSL https://mise.run | sh
+    export PATH="$HOME/.local/bin:$PATH"
+  fi
+  command -v mise >/dev/null 2>&1 || fail "mise is required (https://mise.jdx.dev)"
+}
+
 bootstrap() {
-  command -v brew >/dev/null || fail "Install Homebrew first"
-  brew bundle --file="$root/Brewfile"
-
-  if [[ ! -x "$HOME/.bun/bin/bun" ]]; then
-    # Leave shell profiles to Stow.
-    curl -fsSL https://bun.sh/install | SHELL=sh BUN_INSTALL="$HOME/.bun" bash
-  fi
-  SHELL=/bin/zsh "$HOME/.bun/bin/bun" completions > "$HOME/.bun/_bun"
-  "$HOME/.bun/bin/bun" install --cwd "$root/mcp" --frozen-lockfile --ignore-scripts
-
-  if ! "$HOME/.opencode/bin/opencode" --version >/dev/null 2>&1; then
-    curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path
-    "$HOME/.opencode/bin/opencode" --version
-  fi
-  if [[ ! -d "$HOME/.oh-my-zsh/.git" ]]; then
-    [[ ! -e "$HOME/.oh-my-zsh" ]] || fail "~/.oh-my-zsh exists but is not a Git checkout"
-    git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git "$HOME/.oh-my-zsh"
-  fi
+  ensure_mise
+  mise trust -y "$root/mise.toml"
+  mise -C "$root" bootstrap "$@"
 }
 
-stow_packages() {
-  stow "$@" -R -d "$root" -t "$HOME" home agents || return
-  stow "$@" -R -d "$root" -t "$HOME/.config" config || return
-  stow "$@" -R -d "$root" -t "$HOME/.local/bin" bin
-}
-
-seed() {
-  if [[ ! -e "$2" && ! -L "$2" ]]; then
-    install -m 600 "$root/defaults/$1" "$2"
-  fi
-}
-
-deploy() {
-  local file dir
-  # Keep writable directories local so Stow only links their managed files.
-  for dir in "$opencode" "$HOME/.config/lazygit" "$HOME/.config/tmux-palette"; do
-    [[ ! -L "$dir" ]] || fail "Back up and unfold the old directory link first: $dir"
-  done
-  mkdir -p "$HOME"/{.codex,.claude,.pi/agent,.gemini/antigravity-cli,.gemini/config,.gemini/config/plugins,.gemini/config/rules,.local/bin} \
-    "$HOME"/.config/{zed/extensions,tmux-palette,opencode,lazygit} "$opencode"
-  stow_packages -n
-  stow_packages
-  for file in antigravity-cli/settings.json config/config.json config/mcp_config.json; do
-    seed "agy/$file" "$HOME/.gemini/$file"
-  done
-  seed opencode/cli.json "$opencode/cli.json"
-  seed lazygit/config.yml "$HOME/.config/lazygit/config.yml"
+apply() {
+  command -v mise >/dev/null 2>&1 || fail "Install mise first (run ./dot init)"
+  mise trust -y "$root/mise.toml"
+  mise -C "$root" dot apply "$@"
+  "$theme" --ensure
 }
 
 doctor() {
   local cmd path paths missing=0
-  local commands=(agy bat brew bun cc claude codex curl delta eza fd fnm fzf git jq lazygit
-    luajit node nvim opencode pi prettier prettierd python3 rex rg starship stow stylua tar
-    tmux tree-sitter unzip yazi yq zig zoxide zsh)
+  local commands=(bat bun cc curl delta eza fd fzf git jq lazygit mise nvim python3 rg starship stylua tar tmux tree-sitter unzip yazi yq zig zoxide zsh)
   paths=(
-    "$HOME"/{.bun/_bun,.agents/skills,.oh-my-zsh/oh-my-zsh.sh,.codex/config.toml}
-    "$HOME"/.claude/{settings.json,statusline-command.sh}
+    "$HOME"/{.zshrc,.agents/skills,.codex/config.toml,.claude/settings.json,.claude/statusline-command.sh}
     "$HOME"/.pi/agent/{settings,models,mcp}.json
     "$HOME"/.gemini/antigravity-cli/{settings.json,title.sh}
     "$HOME"/.gemini/config/{config,mcp_config}.json
-    "$HOME"/.gemini/config/plugins/codemode/plugin.json
+    "$HOME"/.gemini/config/plugins/codemode/{plugin.json,mcp_config.json}
     "$HOME"/.gemini/config/rules/codemode.md
-    "$HOME"/.config/{lazygit/config.yml,current-theme/opencode.json}
+    "$HOME"/.config/{mise/config.toml,lazygit/config.yml,current-theme/opencode.json}
     "$HOME"/.config/themes/scripts/{theme.sh,picker.py,build.py}
     "$opencode/cli.json"
     "$HOME"/.local/bin/{dot,agy-codemode,mcp-headers}
     "$root/mcp/node_modules/mcp-remote/dist/proxy.js"
-    /opt/homebrew/opt/fzf/shell/key-bindings.zsh
-    /opt/homebrew/opt/fzf-tab/share/fzf-tab/fzf-tab.zsh
-    /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-    /opt/homebrew/share/zsh-completions
-    /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
   )
   for cmd in "${commands[@]}"; do
-    if ! command -v "$cmd" >/dev/null; then
+    if ! command -v "$cmd" >/dev/null 2>&1; then
       echo "missing: $cmd"
       missing=1
     fi
@@ -98,13 +61,12 @@ doctor() {
     fi
   done
   [[ -e "$HOME/.claude/skills" ]] || echo "optional: ~/.claude/skills is absent"
-  stow_packages -n || fail "Stow dry-run failed"
-  echo "ok: Stow dry-run"
+  mise -C "$root" dot status || missing=1
   return "$missing"
 }
 
 run_tests() {
-  bash "$root/tests/stow.sh"
+  bash "$root/tests/mise.sh"
   luajit "$root/tests/rex/config.lua"
   luajit "$root/tests/rex/floating.lua"
   python3 -B -m unittest discover -s "$root/tests/themes"
@@ -116,9 +78,11 @@ usage() {
   cat <<'EOF'
 Usage: dot <command>
 
-  init                         Install packages, bootstrap tools and deploy
-  stow                         Refresh links, defaults and current theme
-  doctor                       Check dependencies, paths and Stow conflicts
+  init                         Install mise, packages, tools, repos, and dotfiles
+  apply                        Apply dotfiles via mise and ensure current theme
+  status                       Show mise dotfiles status
+  diff                         Preview mise dotfiles changes
+  doctor                       Check tools, paths, and mise dotfiles status
   test                         Run all repository test suites and theme checks
   theme <name|list|pick|build> Switch, list, preview or build themes
   mcp <list|diff|sync|doctor>  Manage work MCP servers
@@ -127,12 +91,10 @@ EOF
 }
 
 case "${1:-help}" in
-  init|stow)
-    if [[ "$1" == init ]]; then bootstrap; fi
-    deploy
-    "$theme" --ensure
-    echo "Deployed dotfiles. Run dot doctor to check dependencies."
-    ;;
+  init) shift; bootstrap "$@" ;;
+  apply|stow) shift; apply "$@" ;;
+  status) shift; exec mise -C "$root" dot status "$@" ;;
+  diff) shift; exec mise -C "$root" dot diff "$@" ;;
   theme) shift; exec "$theme" "$@" ;;
   mcp) shift; exec bun --no-env-file "$root/mcp/sync.ts" "$@" ;;
   codemode) shift; exec bun --no-env-file "$root/mcp/codemode/cli.ts" "$@" ;;

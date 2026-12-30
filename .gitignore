@@ -1,6 +1,7 @@
 .DS_Store
 backups/
 mcp/node_modules/
+mise.local.toml
 
 # OpenCode generated content
 config/opencode/.git/
