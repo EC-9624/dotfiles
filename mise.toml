@@ -41,7 +41,7 @@ git = "latest"
 "brew:zsh-completions" = { os = "macos" }
 "brew:zsh-syntax-highlighting" = { os = "macos" }
 "brew-cask:ghostty" = { os = "macos", adopt = true }
-"brew-cask:font-jetbrains-mono-nerd-font" = { os = ["macos", "linux"] }
+"brew-cask:font-jetbrains-mono-nerd-font" = { os = "macos" }
 "apt:btop" = { os = "linux" }
 "apt:zsh" = { os = "linux" }
 "apt:tmux" = { os = "linux" }

@@ -4,7 +4,7 @@ set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 theme="$root/config/themes/scripts/theme.sh"
 opencode="${XDG_CONFIG_HOME:-$HOME/.config}/opencode"
-export PATH="$HOME/.opencode/bin:$HOME/.local/bin:${MISE_DATA_DIR:-$HOME/.local/share/mise}/shims:$HOME/.bun/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/home/linuxbrew/.linuxbrew/bin:/usr/local/bin:/usr/local/sbin:$PATH"
+export PATH="$HOME/.opencode/bin:$HOME/.local/bin:${MISE_DATA_DIR:-$HOME/.local/share/mise}/shims:$HOME/.bun/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/local/sbin:$PATH"
 
 fail() {
   printf 'dot: %s\n' "$1" >&2

@@ -30,8 +30,17 @@ class PiThemeTest(unittest.TestCase):
         (opencode / "cli.json").write_text('{"theme":{"name":"dotfiles-catppuccin"}}\n')
         agent = home / "pi-config"
         self.palette = agent / "themes/dotfiles-shared.json"
-        self.env = {**os.environ, "HOME": str(home), "XDG_CONFIG_HOME": str(config),
-                    "PI_CODING_AGENT_DIR": str(agent)}
+        real_home = Path.home()
+        self.env = {
+            **os.environ,
+            "HOME": str(home),
+            "XDG_CONFIG_HOME": str(config),
+            "PI_CODING_AGENT_DIR": str(agent),
+            "MISE_CONFIG_DIR": os.environ.get("MISE_CONFIG_DIR", str(real_home / ".config/mise")),
+            "MISE_DATA_DIR": os.environ.get("MISE_DATA_DIR", str(real_home / ".local/share/mise")),
+            "MISE_STATE_DIR": os.environ.get("MISE_STATE_DIR", str(real_home / ".local/state/mise")),
+            "MISE_CACHE_DIR": os.environ.get("MISE_CACHE_DIR", str(real_home / ".cache/mise")),
+        }
 
     def preview(self, name):
         subprocess.run(["/bin/bash", HELPER, "preview", self.stage, name],

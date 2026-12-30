@@ -3,8 +3,6 @@ export VISUAL="nvim"
 
 if [[ -d /opt/homebrew ]]; then
   export HOMEBREW_PREFIX="/opt/homebrew"
-elif [[ -d /home/linuxbrew/.linuxbrew ]]; then
-  export HOMEBREW_PREFIX="/home/linuxbrew/.linuxbrew"
 fi
 
 if [[ "$(uname -s)" == "Darwin" ]]; then

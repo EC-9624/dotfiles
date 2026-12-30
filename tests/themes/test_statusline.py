@@ -43,11 +43,16 @@ class StatuslineThemeTest(unittest.TestCase):
         opencode.mkdir()
         (opencode / "cli.json").write_text('{"theme":{"name":"dotfiles-catppuccin"}}\n')
         self.palette = self.config / "statusline-theme.sh"
+        real_home = Path.home()
         self.env = {
             **os.environ,
             "HOME": str(self.home),
             "XDG_CONFIG_HOME": str(self.config),
             "PI_CODING_AGENT_DIR": str(self.home / "pi-config"),
+            "MISE_CONFIG_DIR": os.environ.get("MISE_CONFIG_DIR", str(real_home / ".config/mise")),
+            "MISE_DATA_DIR": os.environ.get("MISE_DATA_DIR", str(real_home / ".local/share/mise")),
+            "MISE_STATE_DIR": os.environ.get("MISE_STATE_DIR", str(real_home / ".local/state/mise")),
+            "MISE_CACHE_DIR": os.environ.get("MISE_CACHE_DIR", str(real_home / ".cache/mise")),
         }
 
     def preview(self, name):

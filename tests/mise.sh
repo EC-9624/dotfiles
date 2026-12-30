@@ -5,6 +5,12 @@ cd "$(dirname "$0")/.."
 scratch="$(mktemp -d "${TMPDIR:-/tmp}/dot-mise.XXXXXX")"
 trap 'rm -rf -- "$scratch"' EXIT
 
+# Put resolved mise tool bin dirs ahead of shims before isolating HOME/MISE_*.
+if command -v mise >/dev/null 2>&1; then
+  mise_bins="$(mise bin-paths 2>/dev/null | paste -sd: -)"
+  [[ -n "$mise_bins" ]] && export PATH="$mise_bins:$PATH"
+fi
+
 export HOME="$scratch/home"
 export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_DATA_HOME="$HOME/.local/share"

@@ -54,7 +54,7 @@ zstyle ':completion:*' menu no
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza --tree --color=always $realpath | head -200'
 zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'eza --tree --color=always $realpath | head -200'
 
-# plugins (cross-platform: Homebrew on macOS/Linux, system packages on Linux/WSL)
+# plugins (Homebrew on macOS, system packages on Linux/WSL)
 _source_first() {
   local f
   for f in "$@"; do
