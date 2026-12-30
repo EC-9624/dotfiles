@@ -103,13 +103,23 @@ doctor() {
   return "$missing"
 }
 
+run_tests() {
+  bash "$root/tests/stow.sh"
+  luajit "$root/tests/rex/config.lua"
+  luajit "$root/tests/rex/floating.lua"
+  python3 -B -m unittest discover -s "$root/tests/themes"
+  "$theme" build --check
+  bun test "$root/mcp/"
+}
+
 usage() {
   cat <<'EOF'
-Usage: ./dot <command>
+Usage: dot <command>
 
   init                         Install packages, bootstrap tools and deploy
   stow                         Refresh links, defaults and current theme
   doctor                       Check dependencies, paths and Stow conflicts
+  test                         Run all repository test suites and theme checks
   theme <name|list|pick|build> Switch, list, preview or build themes
   mcp <list|diff|sync|doctor>  Manage work MCP servers
   codemode <serve|doctor>      Manage Antigravity Companion Code Mode
@@ -121,12 +131,13 @@ case "${1:-help}" in
     if [[ "$1" == init ]]; then bootstrap; fi
     deploy
     "$theme" --ensure
-    echo "Deployed dotfiles. Run ./dot doctor to check dependencies."
+    echo "Deployed dotfiles. Run dot doctor to check dependencies."
     ;;
   theme) shift; exec "$theme" "$@" ;;
   mcp) shift; exec bun --no-env-file "$root/mcp/sync.ts" "$@" ;;
   codemode) shift; exec bun --no-env-file "$root/mcp/codemode/cli.ts" "$@" ;;
   doctor) doctor ;;
+  test) run_tests ;;
   help|-h|--help) usage ;;
   *) usage >&2; exit 1 ;;
 esac

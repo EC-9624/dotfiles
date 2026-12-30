@@ -311,18 +311,13 @@ describe("upstream Streamable HTTP pool & BM25 search", () => {
 });
 
 describe("stdio MCP server", () => {
-  test("exposes only execute tool over stdio JSON-RPC", async () => {
-    const dir = makeTempDir("cm-stdio-");
-    const workPath = join(dir, "work.json");
-    writeFileSync(workPath, JSON.stringify({ projects: [], servers: {} }));
-
-    const proc = Bun.spawn([process.execPath, "--no-env-file", join(import.meta.dir, "cli.ts"), "serve", "--cwd", dir], {
-      env: { ...process.env, AGY_CODEMODE_WORK_JSON: workPath },
+  function spawnStdioClient(cwd: string, env: Record<string, string | undefined>, roots?: Array<{ uri: string; name: string }>) {
+    const proc = Bun.spawn([process.execPath, "--no-env-file", join(import.meta.dir, "cli.ts"), "serve", "--cwd", cwd], {
+      env: { ...process.env, ...env },
       stdin: "pipe",
       stdout: "pipe",
       stderr: "pipe",
     });
-
     const reader = proc.stdout.getReader();
     const decoder = new TextDecoder();
     let buf = "";
@@ -346,16 +341,32 @@ describe("stdio MCP server", () => {
       send(req);
       while (true) {
         const msg = await nextMessage();
-        if (msg.method === "roots/list" && msg.id !== undefined) {
-          send({ jsonrpc: "2.0", id: msg.id, result: { roots: [{ uri: `file://${dir}`, name: "test" }] } });
+        if (roots && msg.method === "roots/list" && msg.id !== undefined) {
+          send({ jsonrpc: "2.0", id: msg.id, result: { roots } });
           continue;
         }
         if (msg.id === req.id) return msg;
       }
     };
 
+    return {
+      send,
+      call,
+      async close() {
+        proc.kill();
+        await proc.exited;
+      },
+    };
+  }
+
+  test("exposes only execute tool over stdio JSON-RPC", async () => {
+    const dir = makeTempDir("cm-stdio-");
+    const workPath = join(dir, "work.json");
+    writeFileSync(workPath, JSON.stringify({ projects: [], servers: {} }));
+
+    const client = spawnStdioClient(dir, { AGY_CODEMODE_WORK_JSON: workPath }, [{ uri: `file://${dir}`, name: "test" }]);
     try {
-      const initRes = await call({
+      const initRes = await client.call({
         jsonrpc: "2.0",
         id: 1,
         method: "initialize",
@@ -363,16 +374,15 @@ describe("stdio MCP server", () => {
       });
       expect(initRes.result.serverInfo.name).toBe("agy-codemode");
 
-      send({ jsonrpc: "2.0", method: "notifications/initialized" });
-      const listRes = await call({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} });
+      client.send({ jsonrpc: "2.0", method: "notifications/initialized" });
+      const listRes = await client.call({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} });
       expect(listRes.result.tools.map((t: any) => t.name)).toEqual(["execute"]);
 
-      const callRes = await call({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "execute", arguments: { code: "20 + 22" } } });
+      const callRes = await client.call({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "execute", arguments: { code: "20 + 22" } } });
       expect(callRes.result.isError).toBe(false);
       expect(callRes.result.content[0].text).toBe("42");
     } finally {
-      proc.kill();
-      await proc.exited;
+      await client.close();
     }
   });
 
@@ -396,60 +406,28 @@ describe("stdio MCP server", () => {
       }),
     );
 
-    const proc = Bun.spawn([process.execPath, "--no-env-file", join(import.meta.dir, "cli.ts"), "serve", "--cwd", pluginDir], {
-      env: {
-        ...process.env,
-        HOME: home,
-        PLUGIN_ROOT: pluginDir,
-        AGY_CODEMODE_WORK_JSON: workPath,
-        AGY_CODEMODE_AGY_TOKEN_FILES: "",
-      },
-      stdin: "pipe",
-      stdout: "pipe",
-      stderr: "pipe",
+    const client = spawnStdioClient(pluginDir, {
+      HOME: home,
+      PLUGIN_ROOT: pluginDir,
+      AGY_CODEMODE_WORK_JSON: workPath,
+      AGY_CODEMODE_AGY_TOKEN_FILES: "",
     });
-
-    const reader = proc.stdout.getReader();
-    const decoder = new TextDecoder();
-    let buf = "";
-    const nextMessage = async () => {
-      while (true) {
-        const nl = buf.indexOf("\n");
-        if (nl !== -1) {
-          const line = buf.slice(0, nl).trim();
-          buf = buf.slice(nl + 1);
-          if (line) return JSON.parse(line);
-        }
-        const chunk = await reader.read();
-        if (chunk.done) throw new Error("EOF");
-        buf += decoder.decode(chunk.value, { stream: true });
-      }
-    };
-    const send = (msg: unknown) => proc.stdin.write(JSON.stringify(msg) + "\n");
-    const call = async (req: { jsonrpc: "2.0"; id: number; method: string; params: unknown }) => {
-      send(req);
-      while (true) {
-        const msg = await nextMessage();
-        if (msg.id === req.id) return msg;
-      }
-    };
-
     try {
-      await call({
+      await client.call({
         jsonrpc: "2.0",
         id: 1,
         method: "initialize",
         params: { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "agy-desktop", version: "2.43.1" } },
       });
-      send({ jsonrpc: "2.0", method: "notifications/initialized" });
+      client.send({ jsonrpc: "2.0", method: "notifications/initialized" });
 
       // Tool description advertises work namespaces + cwd parameter in plugin-root mode
-      const listRes = await call({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} });
+      const listRes = await client.call({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} });
       expect(listRes.result.tools[0].inputSchema.properties.cwd).toBeDefined();
       expect(listRes.result.tools[0].description).toContain("tools.demo");
 
       // Without cwd -> plugin-root hint returned
-      const noCwd = await call({
+      const noCwd = await client.call({
         jsonrpc: "2.0",
         id: 3,
         method: "tools/call",
@@ -458,7 +436,7 @@ describe("stdio MCP server", () => {
       expect(JSON.parse(noCwd.result.content[0].text).hint).toContain("pass cwd");
 
       // With workDir cwd -> local tools read workDir AND work servers are active
-      const inWork = await call({
+      const inWork = await client.call({
         jsonrpc: "2.0",
         id: 4,
         method: "tools/call",
@@ -473,7 +451,7 @@ describe("stdio MCP server", () => {
       expect(JSON.parse(inWork.result.content[0].text)).toEqual({ file: "WORK-REPO-FILE", servers: ["demo"] });
 
       // With personalDir cwd -> local tools read personalDir AND work servers stay inactive (no cross-window leak)
-      const inPersonal = await call({
+      const inPersonal = await client.call({
         jsonrpc: "2.0",
         id: 5,
         method: "tools/call",
@@ -487,8 +465,7 @@ describe("stdio MCP server", () => {
       });
       expect(JSON.parse(inPersonal.result.content[0].text)).toEqual({ file: "PERSONAL-REPO-FILE", servers: [] });
     } finally {
-      proc.kill();
-      await proc.exited;
+      await client.close();
     }
   });
 });

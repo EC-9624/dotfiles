@@ -1,7 +1,6 @@
 # Stow-managed Codex config. Keep credentials out of this file.
 model = "gpt-6.3-astra"
 model_reasoning_effort = "high"
-personality = "pragmatic"
 model_reasoning_summary = "detailed"
 hide_agent_reasoning = false
 show_raw_agent_reasoning = true
@@ -53,7 +52,6 @@ SKY_AUDIO_MODEL_ALLOWLIST = '["gpt-6.3-astra"]'
 
 [features]
 terminal_resize_reflow = true
-js_repl = false
 apps = true
 
 [desktop]

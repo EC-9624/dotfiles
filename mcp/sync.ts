@@ -2,6 +2,7 @@ import { lstatSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSy
 import { homedir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
+import { readSecretFile, safeParentsUnderHome } from "./secrets.ts";
 
 type Client = "opencode" | "pi" | "agy" | "claude" | "codex";
 type Server = {
@@ -51,31 +52,27 @@ function json(path: string) {
 }
 
 // Never follow a checkout's directory symlinks when writing configs.
-function safeParents(path: string) {
-  check(path.startsWith(home + "/"), `Outside home: ${path}`);
-  for (let dir = dirname(path); dir !== home; dir = dirname(dir)) {
-    const info = stat(dir);
-    check(!info || info.isDirectory(), `Unsafe directory: ${dir}`);
-  }
-}
+const safeParents = (path: string) => safeParentsUnderHome(path, home);
 
 function checkSecret(name: unknown) {
   check(
     typeof name === "string" && /^[A-Z][A-Z0-9_]*$/.test(name),
     "Headers must reference private file names",
   );
-  const path = join(home, state, "secrets", name);
-  safeParents(path);
-  const info = stat(path);
-  check(
-    info?.isFile() && info.uid === process.getuid!() && (info.mode & 0o077) === 0,
-    `Need an owner-only file: ${label(path)} (mode 600)`,
-  );
-  const value = readFileSync(path, "utf8").replace(/\n$/, "");
-  check(
-    value && value === value.trim() && !/[\r\n\0]/.test(value),
-    `Expected one nonempty header value in ${label(path)}`,
-  );
+  readSecretFile(name, { checkHomeParents: true });
+}
+
+function checkCodexProjectTrust(projectRoots: string[]) {
+  const cfgPath = join(home, ".codex", "config.toml");
+  if (!stat(cfgPath)) return;
+  const text = readFileSync(cfgPath, "utf8");
+  for (const root of projectRoots) {
+    const escaped = root.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const trusted = new RegExp(`\\[projects\\."${escaped}"\\][^\\[]*?trust_level\\s*=\\s*"trusted"`).test(text);
+    if (!trusted) {
+      console.log(`warn: Codex project not trusted in ~/.codex/config.toml: ${label(root)} (.codex/config.toml will be ignored until trusted)`);
+    }
+  }
 }
 
 function headersHelperCommand(serverName: string): string {
@@ -283,6 +280,10 @@ function main(command = "list", ...args: string[]) {
       const update = configUpdate(projectFile(root, client), client, desired);
       if (update) updates.push(update);
     }
+  }
+
+  if (command === "doctor") {
+    checkCodexProjectTrust(projects.map((dir) => resolve(home, dir)));
   }
 
   if (!updates.length) {

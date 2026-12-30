@@ -21,19 +21,23 @@ Skip the TPM clone if already installed. In tmux, press `Ctrl+Space`, then `Shif
 
 ## Commands
 
+Once stowed, `dot` is available on `PATH` (via `~/.local/bin/dot`).
+
 | Command | Purpose |
 | --- | --- |
-| `./dot init` | Bootstrap this machine |
-| `./dot stow` | Refresh config symlinks |
-| `./dot doctor` | Check commands, config paths, and Stow conflicts |
-| `./dot mcp list` | Show work projects and servers |
-| `./dot mcp diff` | Preview server additions, changes and removals |
-| `./dot mcp sync` | Apply the work servers to OpenCode, Pi and Antigravity |
-| `./dot mcp doctor` | Check local credentials and config drift without connecting |
-| `./dot theme <name>` | Switch the shared theme |
-| `./dot theme list` | List installed presets |
-| `./dot theme pick` | Preview themes in fzf |
-| `./dot theme build` | Generate per-app theme files from `palette.json` |
+| `dot init` | Bootstrap this machine |
+| `dot stow` | Refresh config symlinks |
+| `dot doctor` | Check commands, config paths, and Stow conflicts |
+| `dot test` | Run all repository test suites and theme checks |
+| `dot mcp list` | Show work projects and servers |
+| `dot mcp diff` | Preview server additions, changes and removals |
+| `dot mcp sync` | Apply work servers to OpenCode, Pi, Antigravity, Claude Code, and Codex |
+| `dot mcp doctor` | Check local credentials, Codex trust, and config drift without connecting |
+| `dot codemode doctor` | Check Antigravity Companion Code Mode runtime, secrets, and OAuth tokens |
+| `dot theme <name>` | Switch the shared theme |
+| `dot theme list` | List installed presets |
+| `dot theme pick` | Preview themes in fzf |
+| `dot theme build` | Generate per-app theme files from `palette.json` |
 
 ## Configuration
 
@@ -84,7 +88,7 @@ On a new machine:
 3. Ensure each checkout ignores `/opencode.json`, `/.pi/mcp.json`, `/.agents/mcp_config.json`, `/.mcp.json`, and `/.codex/config.toml`, using `.git/info/exclude` for local rules. Sync requires regular files or missing targets.
 4. Preview, sync, and trust the workspaces in Pi, AGY, Codex, and Claude Code where appropriate. Use `/mcp` (or `codex mcp login <name>` / `claude mcp login <name>`) to sign in.
 
-The sync script and its Bun dependencies live in `mcp/`. Run the isolated tests with `bun test mcp/sync.test.ts`.
+The sync script, Companion Code Mode server, and Bun dependencies live in `mcp/`. Run the isolated tests with `bun test mcp/`.
 
 ### Shared themes
 
@@ -99,12 +103,9 @@ To add a theme or change a color, create or edit `config/themes/<name>/palette.j
 ### Checks
 
 ```sh
-bash tests/stow.sh
-luajit tests/rex/config.lua
-luajit tests/rex/floating.lua
-python3 -B -m unittest discover -s tests/themes
-./dot theme build --check
-bun test mcp/sync.test.ts
+dot test
 ```
+
+Runs `tests/stow.sh`, LuaJIT Rex tests, Python theme unit tests, `dot theme build --check`, and `bun test mcp/`.
 
 Keep credentials, session history, and caches outside Git. Codex and Pi can update managed settings at runtime; review diffs before committing.

@@ -31,6 +31,7 @@ beforeEach(() => {
     mkdirSync(path(dir), {recursive: true});
   copyFileSync(join(import.meta.dir, "sync.ts"), path("mcp/sync.ts"));
   copyFileSync(join(import.meta.dir, "headers.ts"), path("mcp/headers.ts"));
+  copyFileSync(join(import.meta.dir, "secrets.ts"), path("mcp/secrets.ts"));
   symlinkSync(join(import.meta.dir, "node_modules"), path("mcp/node_modules"));
   // Write a test mcp-headers wrapper that uses process.execPath (bun)
   writeFileSync(
@@ -172,6 +173,15 @@ test("preflight rejects unsafe targets before any write", () => {
   expect(read(oc)).toBe(before);
   expect(existsSync(path(pi))).toBeFalse();
   expect(existsSync(path(claude))).toBeFalse();
+});
+
+test("doctor warns when a work project is not trusted in ~/.codex/config.toml", () => {
+  run("sync");
+  mkdirSync(path(".codex"), {recursive: true});
+  writeFileSync(path(".codex/config.toml"), '[projects."/other"]\ntrust_level = "trusted"\n');
+  expect(run("doctor")).toContain("Codex project not trusted");
+  writeFileSync(path(".codex/config.toml"), `[projects.${JSON.stringify(path("repo"))}]\ntrust_level = "trusted"\n`);
+  expect(run("doctor")).not.toContain("Codex project not trusted");
 });
 
 test("invalid JSON diagnostics do not include file contents", () => {

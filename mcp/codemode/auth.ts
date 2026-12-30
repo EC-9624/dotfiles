@@ -1,6 +1,7 @@
-import { lstatSync, readFileSync, type Stats } from "node:fs";
+import { lstatSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { basename, dirname, join, resolve } from "node:path";
+import { basename, dirname, join } from "node:path";
+import { assertPrivateStat, resolveSecretHeaders } from "../secrets.ts";
 import type { WorkServer } from "./catalog.ts";
 
 const EXPIRY_SKEW_MS = 15_000;
@@ -25,12 +26,6 @@ export class NeedsAuthError extends Error {
   }
 }
 
-function stateDir(): string {
-  return process.env.AGY_CODEMODE_STATE_DIR
-    ? resolve(process.env.AGY_CODEMODE_STATE_DIR)
-    : join(homedir(), ".local", "state", "dotfiles", "mcp");
-}
-
 function agyTokenPaths(override?: string[]): string[] {
   if (override) return override;
   if (process.env.AGY_CODEMODE_AGY_TOKEN_FILES !== undefined) {
@@ -41,28 +36,6 @@ function agyTokenPaths(override?: string[]): string[] {
     join(home, ".gemini", "antigravity-cli", "mcp_oauth_tokens.json"),
     join(home, ".gemini", "antigravity", "mcp_oauth_tokens.json"),
   ];
-}
-
-function assertPrivateStat(info: Stats | undefined, filePath: string, label: string): void {
-  if (!info?.isFile()) throw new Error(`Missing ${label}: ${filePath}`);
-  if (process.getuid && info.uid !== process.getuid()) throw new Error(`${label} is not owned by current user: ${filePath}`);
-  if ((info.mode & 0o077) !== 0) throw new Error(`${label} must be mode 600: ${filePath}`);
-}
-
-function resolveStaticHeaders(server: WorkServer): Record<string, string> {
-  if (!server.headers) return {};
-  return Object.fromEntries(
-    Object.entries(server.headers).map(([k, secret]) => {
-      if (!/^[A-Z][A-Z0-9_]*$/.test(secret)) throw new Error(`Invalid secret name: ${secret}`);
-      const filePath = join(stateDir(), "secrets", secret);
-      assertPrivateStat(lstatSync(filePath, { throwIfNoEntry: false }), filePath, "secret file");
-      const value = readFileSync(filePath, "utf8").replace(/\r?\n$/, "");
-      if (!value || value !== value.trim() || /[\r\n\0]/.test(value)) {
-        throw new Error(`Expected one non-empty header value in secret file ${secret}`);
-      }
-      return [k, value];
-    }),
-  );
 }
 
 type RawAgyStore = Record<string, { token?: { access_token?: unknown; token_type?: unknown; expiry?: unknown } }>;
@@ -132,7 +105,7 @@ function unavailableReason(serverName: string, lookup: Exclude<AgyTokenLookup, {
 export function getAuthStatus(serverName: string, server: WorkServer, tokenPaths?: string[]): ServerAuthStatus {
   if (server.headers) {
     try {
-      resolveStaticHeaders(server);
+      resolveSecretHeaders(server.headers);
       return { status: "ready", detail: `secrets (${Object.values(server.headers).join(", ")})` };
     } catch (error) {
       return { status: "missing-secret", detail: error instanceof Error ? error.message : String(error) };
@@ -151,7 +124,7 @@ export function getAuthStatus(serverName: string, server: WorkServer, tokenPaths
 
 export function createAuthFetch(serverName: string, server: WorkServer, tokenPaths?: string[]): typeof fetch {
   if (server.headers) {
-    const headersMap = resolveStaticHeaders(server);
+    const headersMap = resolveSecretHeaders(server.headers);
     return (async (input: string | URL | Request, init?: RequestInit) => {
       const headers = new Headers(init?.headers);
       for (const [k, v] of Object.entries(headersMap)) headers.set(k, v);
