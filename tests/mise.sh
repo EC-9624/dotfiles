@@ -53,7 +53,7 @@ jq -e --arg cmd "$HOME/.local/bin/agy-codemode" '.mcpServers.codemode_runtime.co
 # Verify merge=true updated managed keys while preserving machine-local keys
 grep -q 'local_only = "keep-me"' "$HOME/.codex/config.toml"
 grep -q 'model = "gpt-6.3-astra"' "$HOME/.codex/config.toml"
-grep -qF "[projects.\"$HOME/Code/patrol\"]" "$HOME/.codex/config.toml"
+grep -qF "[projects.\"$HOME/Code/dotfiles\"]" "$HOME/.codex/config.toml"
 jq -e '.localOnly == true and .model == "opus"' "$HOME/.claude/settings.json" >/dev/null
 jq -e '.deviceId == "local-device-123" and .theme == "dotfiles-shared"' "$HOME/.pi/agent/settings.json" >/dev/null
 for merged in "$HOME/.codex/config.toml" "$HOME/.claude/settings.json" "$HOME/.pi/agent/settings.json"; do

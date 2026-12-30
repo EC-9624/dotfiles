@@ -78,9 +78,6 @@ skill = "#c4a7e7"
 [projects."{{ env.HOME }}/Code/dotfiles"]
 trust_level = "trusted"
 
-[projects."{{ env.HOME }}/Code/patrol"]
-trust_level = "trusted"
-
 [projects."{{ env.HOME }}/Code/prtimes-dev-docker/prtimes-frontend/src"]
 trust_level = "trusted"
 
