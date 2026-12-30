@@ -15,6 +15,7 @@ done
 [[ "$HOME/.zshrc" -ef home/.zshrc ]]
 [[ "$HOME/.claude/settings.json" -ef agents/.claude/settings.json ]]
 [[ "$HOME/.local/bin/agy-codemode" -ef bin/agy-codemode ]]
+[[ "$HOME/.local/bin/mcp-headers" -ef bin/mcp-headers ]]
 [[ "$HOME/.gemini/config/plugins/codemode/plugin.json" -ef agents/.gemini/config/plugins/codemode/plugin.json ]]
 [[ "$HOME/.gemini/config/rules/codemode.md" -ef agents/.gemini/config/rules/codemode.md ]]
 [[ "$HOME/.config/opencode/opencode.json" -ef config/opencode/opencode.json ]]

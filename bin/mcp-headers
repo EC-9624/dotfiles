@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+source="${BASH_SOURCE[0]}"
+while [[ -L "$source" ]]; do
+  dir="$(cd -P "$(dirname "$source")" && pwd)"
+  source="$(readlink "$source")"
+  [[ "$source" != /* ]] && source="$dir/$source"
+done
+root="$(cd -P "$(dirname "$source")/.." && pwd)"
+exec "$HOME/.bun/bin/bun" --no-env-file "$root/mcp/headers.ts" "$@"

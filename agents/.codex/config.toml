@@ -113,6 +113,9 @@ skill = "#c4a7e7"
 [projects."/Users/eakudompong.chanoknan/Code/personal/mcm"]
 trust_level = "trusted"
 
+[projects."/Users/eakudompong.chanoknan/Code/patrol"]
+trust_level = "trusted"
+
 [projects."/Users/eakudompong.chanoknan/Code/prtimes-dev-docker/prtimes-frontend/src"]
 trust_level = "trusted"
 

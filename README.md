@@ -75,14 +75,14 @@ For machines still using the single `home/` package:
 Edit [mcp/work.json](mcp/work.json), then run `./dot mcp diff` and `./dot mcp sync`.
 All listed projects (paths relative to `$HOME`) get the same servers. Pi keeps its New Relic alias and Atlassian URL.
 
-Sync replaces the server maps in `opencode.json`, `.pi/mcp.json` and `.agents/mcp_config.json`, preserving other settings. A server added manually to a managed map will be removed on the next sync. Removing a project from the list leaves its files alone. Global configs, Claude and Codex are independent.
+Sync replaces the managed server maps in `opencode.json`, `.pi/mcp.json`, `.agents/mcp_config.json`, `.mcp.json` (Claude Code), and `.codex/config.toml` (Codex, inside a managed marker block), preserving other settings. A server added manually to a managed map will be removed on the next sync. Removing a project from the list leaves its files alone. Global configs and plugins (such as `figma@claude-plugins-official`) remain independent.
 
 On a new machine:
 
-1. `./dot init` installs Node.js and the pinned `mcp-remote` bridge. AGY uses them for New Relic and Devin so their headers stay out of project files. To refresh just the bridge with Node.js 22.12+ installed, run `bun install --cwd mcp --frozen-lockfile --ignore-scripts`.
+1. `./dot init` installs Node.js and the pinned `mcp-remote` bridge (for AGY), plus Stows `~/.local/bin/mcp-headers` (for Codex `http_headers_helper` and Claude Code `headersHelper`). To refresh `mcp/` deps with Node.js 22.12+ installed, run `bun install --cwd mcp --frozen-lockfile --ignore-scripts`.
 2. Store each complete header value on one line in `~/.local/state/dotfiles/mcp/secrets/` (directory mode `700`, files `600`). The filenames are `NEW_RELIC_API_KEY`, `DEVIN_AUTHORIZATION` (including `Bearer `), and `DEVIN_ORG_ID`. To rotate a credential, replace its file and reconnect the server.
-3. Ensure each checkout ignores `/opencode.json`, `/.pi/mcp.json` and `/.agents/mcp_config.json`, using `.git/info/exclude` for local rules. Sync requires regular JSON files or missing targets.
-4. Preview, sync, and trust the workspaces in Pi and AGY where appropriate. Use `/mcp` inside each agent to check sign-in and connection status.
+3. Ensure each checkout ignores `/opencode.json`, `/.pi/mcp.json`, `/.agents/mcp_config.json`, `/.mcp.json`, and `/.codex/config.toml`, using `.git/info/exclude` for local rules. Sync requires regular files or missing targets.
+4. Preview, sync, and trust the workspaces in Pi, AGY, Codex, and Claude Code where appropriate. Use `/mcp` (or `codex mcp login <name>` / `claude mcp login <name>`) to sign in.
 
 The sync script and its Bun dependencies live in `mcp/`. Run the isolated tests with `bun test mcp/sync.test.ts`.
 

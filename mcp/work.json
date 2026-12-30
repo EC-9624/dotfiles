@@ -6,7 +6,8 @@
   ],
   "servers": {
     "figma": {
-      "url": "https://mcp.figma.com/mcp"
+      "url": "https://mcp.figma.com/mcp",
+      "claude": false
     },
     "notion": {
       "url": "https://mcp.notion.com/mcp",
