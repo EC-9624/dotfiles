@@ -75,7 +75,7 @@ For machines still using the single `home/` package:
 Edit [mcp/work.json](mcp/work.json), then run `./dot mcp diff` and `./dot mcp sync`.
 All listed projects (paths relative to `$HOME`) get the same servers. Pi keeps its New Relic alias and Atlassian URL.
 
-Sync replaces the server maps in `opencode.json`, `.pi/mcp.json` and `.agents/mcp_config.json`, preserving other settings. A server added manually to a managed map will be removed on the next sync. Removing a project from the list leaves its files alone. Global configs, Claude, Codex and the gateway are independent.
+Sync replaces the server maps in `opencode.json`, `.pi/mcp.json` and `.agents/mcp_config.json`, preserving other settings. A server added manually to a managed map will be removed on the next sync. Removing a project from the list leaves its files alone. Global configs, Claude and Codex are independent.
 
 On a new machine:
 

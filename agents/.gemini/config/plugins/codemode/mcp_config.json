@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "codemode_runtime": {
+      "command": "/Users/eakudompong.chanoknan/.local/bin/agy-codemode",
+      "args": ["serve"],
+      "tools": {
+        "execute": {
+          "eager": true
+        }
+      }
+    }
+  }
+}

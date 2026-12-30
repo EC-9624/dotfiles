@@ -1,0 +1,5 @@
+{
+  "name": "codemode",
+  "version": "0.2.0",
+  "description": "Lean Companion Code Mode — persistent Psychoscript JS/TS REPL for batched read/search/shell/HTTP work and workspace-scoped work MCPs using Antigravity's OAuth tokens."
+}

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+source="${BASH_SOURCE[0]}"
+while [[ -L "$source" ]]; do
+  dir="$(cd -P "$(dirname "$source")" && pwd)"
+  source="$(readlink "$source")"
+  [[ "$source" != /* ]] && source="$dir/$source"
+done
+root="$(cd -P "$(dirname "$source")/.." && pwd)"
+for dir in "$HOME/.local/bin" "$HOME/.bun/bin" /opt/homebrew/bin /opt/homebrew/sbin /usr/local/bin; do
+  [[ -d "$dir" && ":$PATH:" != *":$dir:"* ]] && PATH="$PATH:$dir"
+done
+export PATH
+exec "$HOME/.bun/bin/bun" --no-env-file "$root/mcp/codemode/cli.ts" "$@"

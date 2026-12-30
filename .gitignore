@@ -31,6 +31,14 @@ agents/.gemini/*
 !agents/.gemini/antigravity-cli/
 agents/.gemini/antigravity-cli/*
 !agents/.gemini/antigravity-cli/title.sh
+!agents/.gemini/config/
+agents/.gemini/config/*
+!agents/.gemini/config/plugins/
+agents/.gemini/config/plugins/*
+!agents/.gemini/config/plugins/codemode/
+!agents/.gemini/config/rules/
+agents/.gemini/config/rules/*
+!agents/.gemini/config/rules/codemode.md
 
 # Retired My CodeMode: keep any local OAuth state or scratch files untracked
 config/my-codemode/*

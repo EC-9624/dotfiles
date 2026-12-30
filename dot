@@ -50,8 +50,8 @@ deploy() {
   for dir in "$opencode" "$HOME/.config/lazygit" "$HOME/.config/tmux-palette"; do
     [[ ! -L "$dir" ]] || fail "Back up and unfold the old directory link first: $dir"
   done
-  mkdir -p "$HOME"/{.codex,.claude,.pi/agent,.gemini/antigravity-cli,.gemini/config,.local/bin} \
-    "$HOME"/.config/{codemode-mcp-gateway,zed/extensions,tmux-palette,opencode,lazygit} "$opencode"
+  mkdir -p "$HOME"/{.codex,.claude,.pi/agent,.gemini/antigravity-cli,.gemini/config,.gemini/config/plugins,.gemini/config/rules,.local/bin} \
+    "$HOME"/.config/{zed/extensions,tmux-palette,opencode,lazygit} "$opencode"
   stow_packages -n
   stow_packages
   for file in antigravity-cli/settings.json config/config.json config/mcp_config.json; do
@@ -72,10 +72,12 @@ doctor() {
     "$HOME"/.pi/agent/{settings,models,mcp}.json
     "$HOME"/.gemini/antigravity-cli/{settings.json,title.sh}
     "$HOME"/.gemini/config/{config,mcp_config}.json
-    "$HOME"/.config/{codemode-mcp-gateway/config.json,lazygit/config.yml,current-theme/opencode.json}
+    "$HOME"/.gemini/config/plugins/codemode/plugin.json
+    "$HOME"/.gemini/config/rules/codemode.md
+    "$HOME"/.config/{lazygit/config.yml,current-theme/opencode.json}
     "$HOME"/.config/themes/scripts/{theme.sh,picker.py,build.py}
     "$opencode/cli.json"
-    "$HOME"/.local/bin/{gw,codex-gateway-headers}
+    "$HOME"/.local/bin/agy-codemode
     "$root/mcp/node_modules/mcp-remote/dist/proxy.js"
     /opt/homebrew/opt/fzf/shell/key-bindings.zsh
     /opt/homebrew/opt/fzf-tab/share/fzf-tab/fzf-tab.zsh
@@ -110,6 +112,7 @@ Usage: ./dot <command>
   doctor                       Check dependencies, paths and Stow conflicts
   theme <name|list|pick|build> Switch, list, preview or build themes
   mcp <list|diff|sync|doctor>  Manage work MCP servers
+  codemode <serve|doctor>      Manage Antigravity Companion Code Mode
 EOF
 }
 
@@ -122,6 +125,7 @@ case "${1:-help}" in
     ;;
   theme) shift; exec "$theme" "$@" ;;
   mcp) shift; exec bun --no-env-file "$root/mcp/sync.ts" "$@" ;;
+  codemode) shift; exec bun --no-env-file "$root/mcp/codemode/cli.ts" "$@" ;;
   doctor) doctor ;;
   help|-h|--help) usage ;;
   *) usage >&2; exit 1 ;;

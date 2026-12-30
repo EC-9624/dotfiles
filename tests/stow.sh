@@ -14,7 +14,9 @@ done
 ./dot stow
 [[ "$HOME/.zshrc" -ef home/.zshrc ]]
 [[ "$HOME/.claude/settings.json" -ef agents/.claude/settings.json ]]
-[[ "$HOME/.local/bin/codex-gateway-headers" -ef bin/codex-gateway-headers ]]
+[[ "$HOME/.local/bin/agy-codemode" -ef bin/agy-codemode ]]
+[[ "$HOME/.gemini/config/plugins/codemode/plugin.json" -ef agents/.gemini/config/plugins/codemode/plugin.json ]]
+[[ "$HOME/.gemini/config/rules/codemode.md" -ef agents/.gemini/config/rules/codemode.md ]]
 [[ "$HOME/.config/opencode/opencode.json" -ef config/opencode/opencode.json ]]
 [[ "$HOME/.config/current-theme" -ef config/themes/tokyo-night ]]
 

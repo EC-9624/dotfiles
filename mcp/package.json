@@ -2,6 +2,8 @@
   "name": "dotfiles-mcp",
   "private": true,
   "dependencies": {
-    "mcp-remote": "0.20.0"
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "mcp-remote": "0.20.0",
+    "psychoscript": "0.22.0"
   }
 }
