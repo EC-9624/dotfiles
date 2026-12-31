@@ -123,6 +123,11 @@ if [[ "$(uname -s)" != MINGW* && "$(uname -s)" != MSYS* ]]; then
   if ! command -v opencode >/dev/null 2>&1 && [[ ! -x "$HOME/.opencode/bin/opencode" ]]; then
     curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path
   fi
+  if command -v opencode >/dev/null 2>&1; then
+    opencode service set env OPENCODE_DISABLE_CLAUDE_CODE 1
+  elif [[ -x "$HOME/.opencode/bin/opencode" ]]; then
+    "$HOME/.opencode/bin/opencode" service set env OPENCODE_DISABLE_CLAUDE_CODE 1
+  fi
 fi
 ./config/themes/scripts/theme.sh --ensure
 """
